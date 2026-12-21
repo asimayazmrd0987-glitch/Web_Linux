@@ -1,5 +1,6 @@
 {
- "installCommand": "cd Web_Based_Ubuntu_Linux/app && npm ci",
- "buildCommand": "cd Web_Based_Ubuntu_Linux/app && npm run build",
- "outputDirectory": "Web_Based_Ubuntu_Linux/app/dist"
+  "framework": null,
+  "installCommand": "npm --prefix Web_Based_Ubuntu_Linux/app ci --include=dev --no-audit --no-fund",
+  "buildCommand": "npm --prefix Web_Based_Ubuntu_Linux/app run build",
+  "outputDirectory": "Web_Based_Ubuntu_Linux/app/dist"
 }

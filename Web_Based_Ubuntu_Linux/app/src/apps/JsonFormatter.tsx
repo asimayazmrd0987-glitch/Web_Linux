@@ -3,11 +3,7 @@
 // ============================================================
 
 import { useState, useCallback } from 'react';
-<<<<<<< HEAD
 import {run,quote,home,storeFile,notify} from '../machine';
-=======
-import { useFileSystem } from '@/hooks/useFileSystem';
->>>>>>> origin/main
 import {
   Wand2, Minimize2, Check, X, Copy, Download,
   ChevronRight, ChevronDown, Search, FileUp, Trash2,
@@ -143,11 +139,7 @@ function getJsonStats(data: unknown): { keyCount: number; arrayCount: number; ma
 }
 
 export default function JsonFormatter() {
-<<<<<<< HEAD
 
-=======
-  const fs = useFileSystem();
->>>>>>> origin/main
   const [input, setInput] = useState('');
   const [output, setOutput] = useState('');
   const [viewMode, setViewMode] = useState<'formatted' | 'tree'>('tree');
@@ -276,7 +268,6 @@ export default function JsonFormatter() {
     }
   }, [validateJson, indent]);
 
-<<<<<<< HEAD
   const loadFromFS = useCallback(async () => {
     const path = prompt('Read Linux file',home+'/Documents/data.json');
     if (!path) return;
@@ -285,20 +276,6 @@ export default function JsonFormatter() {
       setInput(text);processJson(text);
     } catch(e){notify(String(e))}
   }, [processJson]);
-=======
-  const loadFromFS = useCallback(() => {
-    const docs = Object.values(fs.fs.nodes).find(
-      (n) => n.name === 'Documents' && n.parentId
-    );
-    if (!docs) return;
-    const files = fs.getChildren(docs.id).filter((n) => n.type === 'file' && n.name.endsWith('.json'));
-    if (files.length > 0) {
-      const content = fs.readFile(files[0].id) || '';
-      setInput(content);
-      processJson(content);
-    }
-  }, [fs, processJson]);
->>>>>>> origin/main
 
   return (
     <div className="h-full flex flex-col" style={{ background: 'var(--bg-window)' }}>

@@ -219,16 +219,11 @@ const Calculator: React.FC = () => {
       else if (e.key === 'Backspace') backspace();
       else if (e.key === '%') percentage();
     };
-<<<<<<< HEAD
     const handleKeyDownFocused = (e: KeyboardEvent) => {
       if (document.querySelector('.app-calculator.focus') && !document.querySelector('.popup')) handleKeyDown(e);
     };
     window.addEventListener('keydown', handleKeyDownFocused);
     return () => window.removeEventListener('keydown', handleKeyDownFocused);
-=======
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
->>>>>>> origin/main
   }, [inputDigit, inputDecimal, performOp, calculate, clear, backspace, percentage]);
 
   const Btn: React.FC<{

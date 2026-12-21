@@ -290,16 +290,11 @@ export default function Tetris() {
         }
       }
     };
-<<<<<<< HEAD
     const handleKeyFocused = (e: KeyboardEvent) => {
       if (document.querySelector('.app-tetris.focus') && !document.querySelector('.popup')) handleKey(e);
     };
     window.addEventListener('keydown', handleKeyFocused);
     return () => window.removeEventListener('keydown', handleKeyFocused);
-=======
-    window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
->>>>>>> origin/main
   }, [movePiece, rotatePieceFn, hardDrop, hold]);
 
   // Ghost piece

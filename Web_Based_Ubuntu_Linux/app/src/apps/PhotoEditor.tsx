@@ -76,11 +76,7 @@ const AdjustmentSlider = memo(function AdjustmentSlider({
 
 // ---- Main Photo Editor ----
 export default function PhotoEditor() {
-<<<<<<< HEAD
   const [imageSrc,loadImage] = useState('./neon.png');
-=======
-  const imageSrc = 'https://picsum.photos/seed/edit/800/600';
->>>>>>> origin/main
   const [adjustments, setAdjustments] = useState<Adjustments>(DEFAULT_ADJUSTMENTS);
   const [activeFilter, setActiveFilter] = useState<string>('None');
   const [rotation, setRotation] = useState(0);
@@ -197,12 +193,9 @@ export default function PhotoEditor() {
           </button>
         </div>
 
-<<<<<<< HEAD
         <input className="p-3 w-full text-xs" type="file" accept="image/png,image/jpeg,image/webp" aria-label="Open photo" onChange={e=>{
  const f=e.target.files?.[0];if(!f)return; const reader=new FileReader();reader.onload=()=>loadImage(String(reader.result));reader.readAsDataURL(f)
  }}/>
-=======
->>>>>>> origin/main
         {/* Adjustments */}
         <div className="p-3 flex flex-col gap-3">
           <h3 style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-primary)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Adjustments</h3>

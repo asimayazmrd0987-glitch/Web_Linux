@@ -307,16 +307,11 @@ export default function Drawing() {
       if ((e.ctrlKey || e.metaKey) && e.key === 'z') { e.preventDefault(); undo(); }
       if ((e.ctrlKey || e.metaKey) && e.key === 'y') { e.preventDefault(); redo(); }
     };
-<<<<<<< HEAD
     const handlerFocused = (e: KeyboardEvent) => {
       if (document.querySelector('.app-drawing.focus') && !document.querySelector('.popup')) handler(e);
     };
     window.addEventListener('keydown', handlerFocused);
     return () => window.removeEventListener('keydown', handlerFocused);
-=======
-    window.addEventListener('keydown', handler);
-    return () => window.removeEventListener('keydown', handler);
->>>>>>> origin/main
   }, [undo, redo]);
 
   return (

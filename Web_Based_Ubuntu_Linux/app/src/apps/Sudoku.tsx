@@ -171,16 +171,11 @@ export default function Sudoku() {
         setState(s => ({ ...s, selectedCell: [r, Math.min(8, c + 1)] }));
       }
     };
-<<<<<<< HEAD
     const handleKeyFocused = (e: KeyboardEvent) => {
       if (document.querySelector('.app-sudoku.focus') && !document.querySelector('.popup')) handleKey(e);
     };
     window.addEventListener('keydown', handleKeyFocused);
     return () => window.removeEventListener('keydown', handleKeyFocused);
-=======
-    window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
->>>>>>> origin/main
   }, [state.gameState, state.selectedCell, state.notesMode]);
 
   const startGame = useCallback((difficulty: number) => {

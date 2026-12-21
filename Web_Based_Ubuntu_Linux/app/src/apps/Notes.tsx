@@ -1,7 +1,4 @@
-<<<<<<< HEAD
 import DOMPurify from 'dompurify';
-=======
->>>>>>> origin/main
 // ============================================================
 // Notes — Three-pane note-taking app with folders
 // ============================================================
@@ -175,11 +172,7 @@ const Notes: React.FC = () => {
 
   const stripHtml = (html: string) => {
     const tmp = document.createElement('div');
-<<<<<<< HEAD
     tmp.innerHTML = DOMPurify.sanitize(html);
-=======
-    tmp.innerHTML = html;
->>>>>>> origin/main
     return tmp.textContent || tmp.innerText || '';
   };
 
@@ -399,11 +392,7 @@ const Notes: React.FC = () => {
               contentEditable
               suppressContentEditableWarning
               onInput={e => updateNote(activeNote.id, { content: e.currentTarget.innerHTML })}
-<<<<<<< HEAD
               dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(activeNote.content) }}
-=======
-              dangerouslySetInnerHTML={{ __html: activeNote.content }}
->>>>>>> origin/main
             />
 
             {/* Auto-save indicator */}

@@ -242,16 +242,11 @@ export default function Whiteboard() {
       if ((e.ctrlKey || e.metaKey) && e.key === 'z') { e.preventDefault(); undo(); }
       if ((e.ctrlKey || e.metaKey) && (e.key === 'y' || (e.shiftKey && e.key === 'Z'))) { e.preventDefault(); redo(); }
     };
-<<<<<<< HEAD
     const handlerFocused = (e: KeyboardEvent) => {
       if (document.querySelector('.app-whiteboard.focus') && !document.querySelector('.popup')) handler(e);
     };
     window.addEventListener('keydown', handlerFocused);
     return () => window.removeEventListener('keydown', handlerFocused);
-=======
-    window.addEventListener('keydown', handler);
-    return () => window.removeEventListener('keydown', handler);
->>>>>>> origin/main
   }, [actions, redoStack]);
 
   const toolBtn = (t: Tool, icon: ReactElement, label: string) => (

@@ -3,4 +3,3 @@
  "buildCommand": "cd Web_Based_Ubuntu_Linux/app && npm run build",
  "outputDirectory": "Web_Based_Ubuntu_Linux/app/dist"
 }
-

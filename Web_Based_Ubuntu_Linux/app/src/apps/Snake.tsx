@@ -184,11 +184,16 @@ export default function Snake() {
           break;
       }
     };
+<<<<<<< HEAD
     const handleKeyFocused = (e: KeyboardEvent) => {
       if (document.querySelector('.app-snake.focus') && !document.querySelector('.popup')) handleKey(e);
     };
     window.addEventListener('keydown', handleKeyFocused);
     return () => window.removeEventListener('keydown', handleKeyFocused);
+=======
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+>>>>>>> origin/main
   }, [resetGame]);
 
   const canvasSize = GRID_SIZE * CELL_SIZE;

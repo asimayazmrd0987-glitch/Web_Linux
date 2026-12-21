@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 import {Parser} from 'expr-eval-fork';
+=======
+>>>>>>> origin/main
 // ============================================================
 // Spreadsheet — Grid with formulas, formatting, CSV export
 // ============================================================
@@ -100,7 +103,11 @@ const Spreadsheet: React.FC = () => {
     const funcMatch = formula.match(/^(SUM|AVERAGE|AVG|MAX|MIN|COUNT)\(([A-Z]+\d+):([A-Z]+\d+)\)$/);
     if (funcMatch) {
       const [, func, start, end] = funcMatch;
+<<<<<<< HEAD
       const values = getRangeValues(start, end, visited);
+=======
+      const values = getRangeValues(start, end);
+>>>>>>> origin/main
       const nums = values.map(v => parseFloat(v)).filter(v => !isNaN(v));
       if (func === 'SUM') return String(nums.reduce((a, b) => a + b, 0));
       if (func === 'AVERAGE' || func === 'AVG') return nums.length ? String(nums.reduce((a, b) => a + b, 0) / nums.length) : '0';
@@ -119,15 +126,24 @@ const Spreadsheet: React.FC = () => {
         const num = parseFloat(val);
         return isNaN(num) ? '0' : String(num);
       });
+<<<<<<< HEAD
       if (expr.length > 512 || !/^[0-9.+*/%() ^-]+$/.test(expr)) return '#VALUE!';
       const result = Parser.evaluate(expr);
+=======
+      // eslint-disable-next-line no-eval
+      const result = eval(expr);
+>>>>>>> origin/main
       return String(Number(result.toFixed(4)));
     } catch {
       return '#VALUE!';
     }
   }, [sheet]);
 
+<<<<<<< HEAD
   const getRangeValues = (start: string, end: string, visited: Set<string>): string[] => {
+=======
+  const getRangeValues = (start: string, end: string): string[] => {
+>>>>>>> origin/main
     const startCol = start.match(/[A-Z]+/)?.[0] || 'A';
     const startRow = parseInt(start.match(/\d+/)?.[0] || '1');
     const endCol = end.match(/[A-Z]+/)?.[0] || 'A';
@@ -136,13 +152,20 @@ const Spreadsheet: React.FC = () => {
     const startColIdx = COLS.indexOf(startCol);
     const endColIdx = COLS.indexOf(endCol);
     const values: string[] = [];
+<<<<<<< HEAD
     if (startColIdx<0 || endColIdx<0 || startRow>ROWS || endRow>ROWS) return values;
+=======
+>>>>>>> origin/main
 
     for (let r = Math.min(startRow, endRow); r <= Math.max(startRow, endRow); r++) {
       for (let c = Math.min(startColIdx, endColIdx); c <= Math.max(startColIdx, endColIdx); c++) {
         const cellId = `${COLS[c]}${r}`;
         const cell = sheet.cells[cellId];
+<<<<<<< HEAD
         if (cell) values.push(evaluateCell(cellId, new Set(visited)));
+=======
+        if (cell) values.push(evaluateCell(cellId));
+>>>>>>> origin/main
       }
     }
     return values;

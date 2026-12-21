@@ -19,6 +19,7 @@ interface ImageItem {
 
 // ---- Demo Images ----
 const DEMO_IMAGES: ImageItem[] = [
+<<<<<<< HEAD
   {
     "id": "1",
     "name": "neon.png",
@@ -68,6 +69,16 @@ const DEMO_IMAGES: ImageItem[] = [
     "size": "432 KB"
   }
 ];
+=======
+  { id: '1', name: 'mountain-lake.jpg', src: 'https://picsum.photos/seed/ubuntu1/800/600', width: 800, height: 600, size: '245 KB' },
+  { id: '2', name: 'city-sunset.jpg', src: 'https://picsum.photos/seed/ubuntu2/800/600', width: 800, height: 600, size: '312 KB' },
+  { id: '3', name: 'forest-trail.jpg', src: 'https://picsum.photos/seed/ubuntu3/800/600', width: 800, height: 600, size: '189 KB' },
+  { id: '4', name: 'ocean-beach.jpg', src: 'https://picsum.photos/seed/ubuntu4/800/600', width: 800, height: 600, size: '278 KB' },
+  { id: '5', name: 'desert-dunes.jpg', src: 'https://picsum.photos/seed/ubuntu5/800/600', width: 800, height: 600, size: '356 KB' },
+  { id: '6', name: 'snow-cabin.jpg', src: 'https://picsum.photos/seed/ubuntu6/800/600', width: 800, height: 600, size: '198 KB' },
+];
+
+>>>>>>> origin/main
 // ---- Main Image Viewer ----
 export default function ImageViewer() {
   const [images] = useState<ImageItem[]>(DEMO_IMAGES);
@@ -118,11 +129,16 @@ export default function ImageViewer() {
       if (e.code === 'Minus') setZoom((z) => Math.max(z - 0.25, 0.1));
       if (e.code === 'Space') { e.preventDefault(); setIsSlideshow((s) => !s); }
     };
+<<<<<<< HEAD
     const handlerFocused = (e: KeyboardEvent) => {
       if (document.querySelector('.app-imageviewer.focus') && !document.querySelector('.popup')) handler(e);
     };
     window.addEventListener('keydown', handlerFocused);
     return () => window.removeEventListener('keydown', handlerFocused);
+=======
+    window.addEventListener('keydown', handler);
+    return () => window.removeEventListener('keydown', handler);
+>>>>>>> origin/main
   }, [goNext, goPrev]);
 
   const handleZoomIn = () => setZoom((z) => Math.min(z + 0.25, 5));

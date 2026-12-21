@@ -261,11 +261,16 @@ export default function FlappyBird() {
         }
       }
     };
+<<<<<<< HEAD
     const handlerFocused = (e: KeyboardEvent) => {
       if (document.querySelector('.app-flappybird.focus') && !document.querySelector('.popup')) handler(e);
     };
     window.addEventListener('keydown', handlerFocused);
     return () => window.removeEventListener('keydown', handlerFocused);
+=======
+    window.addEventListener('keydown', handler);
+    return () => window.removeEventListener('keydown', handler);
+>>>>>>> origin/main
   }, [flap]);
 
   return (

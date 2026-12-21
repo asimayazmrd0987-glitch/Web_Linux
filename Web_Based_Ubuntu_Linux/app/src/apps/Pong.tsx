@@ -254,6 +254,7 @@ export default function Pong() {
     const handleKeyUp = (e: KeyboardEvent) => {
       keys.current[e.key] = false;
     };
+<<<<<<< HEAD
     const handleKeyDownFocused = (e: KeyboardEvent) => {
       if (document.querySelector('.app-pong.focus') && !document.querySelector('.popup')) handleKeyDown(e);
     };
@@ -265,6 +266,13 @@ export default function Pong() {
     return () => {
       window.removeEventListener('keydown', handleKeyDownFocused);
       window.removeEventListener('keyup', handleKeyUpFocused);
+=======
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('keyup', handleKeyUp);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('keyup', handleKeyUp);
+>>>>>>> origin/main
     };
   }, []);
 

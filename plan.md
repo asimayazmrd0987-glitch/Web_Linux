@@ -1,5 +1,8 @@
+<<<<<<< HEAD
 > Historical design notes from the original release. See README.md for current behavior.
 
+=======
+>>>>>>> origin/main
 # Plan: Web-Based Linux Replica (Ubuntu-style) with 50+ Apps
 
 ## Overview

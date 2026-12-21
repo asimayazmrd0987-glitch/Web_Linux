@@ -1,10 +1,17 @@
+<<<<<<< HEAD
 import DOMPurify from 'dompurify';
+=======
+>>>>>>> origin/main
 // ============================================================
 // Markdown Preview — Split-pane editor + live preview
 // ============================================================
 
 import { useState, useCallback, useMemo, useRef } from 'react';
+<<<<<<< HEAD
 import {run,quote,home,storeFile,notify} from '../machine';
+=======
+import { useFileSystem } from '@/hooks/useFileSystem';
+>>>>>>> origin/main
 import {
   Bold, Italic, Heading, Link, Image, Code, Quote, List,
   ListOrdered, CheckSquare, Minus, Eye, FileCode, Copy, Save, Download, FileUp,
@@ -77,7 +84,11 @@ function markdownToHtml(md: string): string {
   });
 
   // Tables
+<<<<<<< HEAD
   html = html.replace(/\|(.+)\|\n\|[:\|\s-]+\|\n((?:\|.+\|\n?)+)/g, (_, header, rows) => {
+=======
+  html = html.replace(/\|(.+)\|\n\|[-:\|\s]+\|\n((?:\|.+\|\n?)+)/g, (_, header, rows) => {
+>>>>>>> origin/main
     const headers = header.split('|').filter(Boolean).map((h: string) => `<th style="padding:8px 12px;background:var(--bg-titlebar);font-weight:600;font-size:13px;border:1px solid var(--border-default)">${h.trim()}</th>`).join('');
     const bodyRows = rows.trim().split('\n').map((row: string) => {
       const cells = row.split('|').filter(Boolean).map((c: string, i: number) =>
@@ -140,7 +151,11 @@ Enjoy writing!
 `;
 
 export default function MarkdownPreview() {
+<<<<<<< HEAD
 
+=======
+  const fs = useFileSystem();
+>>>>>>> origin/main
   const [content, setContent] = useState(DEFAULT_MD);
   const [syncScroll, setSyncScroll] = useState(true);
   const [copied, setCopied] = useState(false);
@@ -148,7 +163,11 @@ export default function MarkdownPreview() {
   const previewRef = useRef<HTMLDivElement>(null);
   const isScrolling = useRef(false);
 
+<<<<<<< HEAD
   const html = useMemo(() => DOMPurify.sanitize(markdownToHtml(content)), [content]);
+=======
+  const html = useMemo(() => markdownToHtml(content), [content]);
+>>>>>>> origin/main
 
   const handleScroll = useCallback((source: 'editor' | 'preview') => {
     if (!syncScroll || isScrolling.current) return;
@@ -200,6 +219,7 @@ export default function MarkdownPreview() {
     setTimeout(() => setCopied(false), 1500);
   }, [html]);
 
+<<<<<<< HEAD
   const saveToFS = useCallback(async () => {
     const path = prompt('Save Markdown to Linux', home+'/Documents/document.md');
     if (!path) return;
@@ -217,6 +237,28 @@ export default function MarkdownPreview() {
       setContent(text);
     } catch(e){notify(String(e))}
   }, []);
+=======
+  const saveToFS = useCallback(() => {
+    const docs = Object.values(fs.fs.nodes).find(
+      (n) => n.name === 'Documents' && n.parentId
+    );
+    if (docs) {
+      fs.createFile(docs.id, 'document.md', content);
+    }
+  }, [fs, content]);
+
+  const loadFromFS = useCallback(() => {
+    const docs = Object.values(fs.fs.nodes).find(
+      (n) => n.name === 'Documents' && n.parentId
+    );
+    if (!docs) return;
+    const files = fs.getChildren(docs.id).filter((n) => n.type === 'file' && n.name.endsWith('.md'));
+    if (files.length > 0) {
+      const c = fs.readFile(files[0].id) || '';
+      setContent(c);
+    }
+  }, [fs]);
+>>>>>>> origin/main
 
   return (
     <div className="h-full flex flex-col" style={{ background: 'var(--bg-window)' }}>

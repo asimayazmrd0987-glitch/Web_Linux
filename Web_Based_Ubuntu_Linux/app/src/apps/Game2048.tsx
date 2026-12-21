@@ -167,11 +167,16 @@ export default function Game2048() {
         case 'ArrowDown': case 's': case 'S': e.preventDefault(); handleMove('down'); break;
       }
     };
+<<<<<<< HEAD
     const handleKeyFocused = (e: KeyboardEvent) => {
       if (document.querySelector('.app-game2048.focus') && !document.querySelector('.popup')) handleKey(e);
     };
     window.addEventListener('keydown', handleKeyFocused);
     return () => window.removeEventListener('keydown', handleKeyFocused);
+=======
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+>>>>>>> origin/main
   }, [handleMove]);
 
   // Touch support

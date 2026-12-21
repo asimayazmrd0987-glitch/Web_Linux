@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 import DOMPurify from 'dompurify';
+=======
+>>>>>>> origin/main
 // ============================================================
 // Regex Tester — Test, debug, and explain regular expressions
 // ============================================================
@@ -280,7 +283,11 @@ export default function RegexTester() {
                   background: 'var(--bg-input)', color: 'var(--text-primary)',
                   border: '1px solid var(--border-default)', fontFamily: "'JetBrains Mono', monospace", fontSize: 13,
                 }}
+<<<<<<< HEAD
                 dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(highlightedText) || '<span style="color:var(--text-disabled)">Enter text to test against...</span>' }}
+=======
+                dangerouslySetInnerHTML={{ __html: highlightedText || '<span style="color:var(--text-disabled)">Enter text to test against...</span>' }}
+>>>>>>> origin/main
               />
               <textarea
                 value={testString}

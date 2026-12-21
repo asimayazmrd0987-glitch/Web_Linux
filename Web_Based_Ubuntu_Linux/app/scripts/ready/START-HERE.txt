@@ -1,0 +1,18 @@
+HyperLinux 2.0
+
+Extract this entire ZIP. You need Python 3.10+ and a modern web browser.
+Windows users can double-click Start-Windows.cmd.
+On macOS or Linux, open a terminal in this folder and run python3 start.py.
+
+Your browser opens http://127.0.0.1:8712/
+Keep the terminal open while you practice. Press Ctrl+C there to stop.
+The server listens only on this computer. Opening site/index.html directly
+will fail because browsers require HTTP for the virtual machine worker.
+
+Wait for VM online. Type missions to start the guided exercises.
+Settings has Save now and Export home. Save before you close this tab.
+Use one tab per session. The compressed home limit is 96 KiB.
+
+If Python is unavailable, serve the site folder with a static HTTP server.
+You can also use the separate source package with Node.js.
+Read README.md for the user guide, limitations and third-party notices.

@@ -1,0 +1,20 @@
+HyperLinux guest and runtime
+
+The Linux kernel and BusyBox are Alpine Linux v3.21 x86 binaries under GPL-2.0. The app's MIT license is separate. The kernel and BusyBox executable in the initramfs are unmodified. The guest startup scripts and initramfs generator are included in the project. See ../licenses/GPL-2.
+
+https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86/linux-virt-6.12.120-r0.apk
+https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86/busybox-static-1.37.0-r15.apk
+
+Alpine build recipes, patches and source URLs
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.21-stable/main/linux-lts
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/d1223d17de732dfaa0df73a31ae56537ccc42f2d/main/busybox
+https://distfiles.alpinelinux.org/distfiles/v3.21/
+https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.12.120.tar.xz
+https://busybox.net/downloads/busybox-1.37.0.tar.bz2
+
+v86 0.5.494+g3d290f2, BSD-2-Clause, see LICENSE-v86
+https://github.com/copy/v86/tree/3d290f2
+SeaBIOS and VGA BIOS by the SeaBIOS project, LGPL v2.1 and component licenses
+https://github.com/copy/v86/tree/master/bios
+https://github.com/coreboot/seabios
+See ../licenses/LGPL-2.1.

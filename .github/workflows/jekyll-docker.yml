@@ -1,0 +1,19 @@
+name: HyperLinux
+on: [push, pull_request]
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Web_Based_Ubuntu_Linux/app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - run: |
+          npm run preview -- --port 4178 &
+          sleep 2
+          URL=http://localhost:4178/ CHROME=$(which google-chrome) node scripts/ui.mjs

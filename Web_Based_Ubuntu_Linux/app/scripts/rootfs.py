@@ -1,0 +1,18 @@
+import sys,stat,gzip
+out=bytearray()
+def put(name,mode=0,data=b'',major=0,minor=0):
+ if isinstance(data,str):data=data.encode()
+ out.extend(('070701'+''.join('%08x'%x for x in [len(out)+1,mode,0,0,1,0,len(data),0,0,major,minor,len(name)+1,0])).encode()+name.encode()+b'\0')
+ out.extend(b'\0'*(-len(out)%4)+data)
+ out.extend(b'\0'*(-len(out)%4))
+for d in 'dev proc sys tmp bin etc sbin usr usr/bin usr/sbin root home home/user var var/log run'.split():put(d,0o40755)
+put('dev/console',0o20600,b'',5,1)
+put('dev/null',0o20666,b'',1,3)
+put('bin/busybox',0o100755,open(sys.argv[1],'rb').read())
+put('bin/sh',0o120777,'busybox')
+put('etc/passwd',0o100644,'root:x:0:0:root:/root:/bin/sh\nuser:x:1000:1000:Student:/home/user:/bin/sh\n')
+put('etc/group',0o100644,'root:x:0:\nuser:x:1000:\n')
+put('var/log/auth.log',0o100644,'09:41 session opened for user\n09:47 login failed for guest\n09:50 session closed for user\n')
+put('init',0o100755,open('scripts/init','rb').read())
+put('TRAILER!!!')
+open('public/vm/rootfs.gz','wb').write(gzip.compress(out,mtime=0))

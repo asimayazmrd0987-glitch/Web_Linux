@@ -1,0 +1,76 @@
+#!/bin/sh
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin
+/bin/busybox --install -s
+mount -t devtmpfs devtmpfs /dev
+mount -t proc proc /proc
+mount -t sysfs sys /sys
+mkdir -p /dev/pts
+mount -t devpts devpts /dev/pts
+chmod 1777 /tmp
+hostname hyperlinux
+ip link set lo up
+export TERM=xterm HOME=/home/user USER=user
+cd "$HOME"
+mkdir -p labs Documents Downloads .config
+cat >README.txt <<'DOC'
+Welcome to HyperLinux.
+Type missions to open training, or help for a command guide.
+Use Tab for completion, Ctrl+C to stop a process and Ctrl+L to clear.
+Files under /home/user persist locally. Export important work before leaving.
+DOC
+echo 'lab marker' > labs/.signal
+echo 'Quarterly review pending' > labs/report.txt
+echo 'Example private note' > labs/private.txt
+chmod 644 labs/private.txt
+printf 'ok\nwarning\nok\nwarning\nok\n' >labs/events.txt
+sha256sum labs/report.txt > labs/checksums
+cat >/bin/help <<'DOC'
+#!/bin/sh
+echo 'Explore     pwd    ls -la    cd ~/labs    cat README.txt'
+echo 'Manage      mkdir  touch     cp    mv    rm    vi'
+echo 'Inspect     id     ps        top   df    free  uname -a'
+echo 'Analyze     grep   cut       sort  uniq  wc    sha256sum'
+echo 'Training    missions         guide       neofetch'
+echo 'For details run a command with --help or run busybox to list applets.'
+DOC
+printf '#!/bin/sh\nprintf "\\033]777;labs\\007"\n' >/bin/missions
+printf '#!/bin/sh\nprintf "\\033]777;guide\\007"\n' >/bin/guide
+printf '#!/bin/sh\nprintf "\\033]777;fetch\\007"\n' >/bin/neofetch
+chmod +x /bin/help /bin/guide /bin/neofetch /bin/missions
+for t in 0 1 2;do stty -F /dev/ttyS$t 115200 -echo;done
+stty -F /dev/ttyS1 raw -echo
+# The desktop communicates over a separate, guest-only serial console.
+(
+ echo HYPER_READY
+ while IFS= read -r line;do
+   num="${line%%:*}"
+   (echo "${line#*:}"|base64 -d|sh) > /tmp/.rpc 2>&1
+   code=$?
+   printf '\n%s:%s:' "$num" "$code"
+   head -c 800000 /tmp/.rpc | base64 | tr -d '\n'
+   echo
+ done
+) </dev/ttyS1 >/dev/ttyS1 2>&1 &
+until [ -e /tmp/launch ];do sleep 0.1;done
+chown -R 1000:1000 "$HOME"
+echo 'export PS1="$(printf "\033[1;38;5;87m")user@hyperlinux$(printf "\033[0m"):$(printf "\033[1;38;5;183m")\w$(printf "\033[0m") $ "' >/etc/prompt
+cat >/etc/shell <<'DOC'
+#!/bin/sh
+. /etc/prompt
+cd /home/user
+export HOME=/home/user TERM=xterm
+export ENV=/etc/interactive
+exec sh -i
+DOC
+chmod +x /etc/shell
+echo "alias help=/bin/help" > /etc/interactive
+for t in 0 2;do
+ (
+ stty sane cols 78 rows 20
+ while true;do
+ setsid -c su user -s /etc/shell
+ sleep 0.3
+ done
+ ) </dev/ttyS$t >/dev/ttyS$t 2>&1 &
+done
+wait

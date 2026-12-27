@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<defs>
+<linearGradient id="sky" x2="0.2" y2="1"><stop stop-color="#071731"/><stop offset=".45" stop-color="#236176"/><stop offset=".72" stop-color="#eda27d"/><stop offset="1" stop-color="#132035"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#ffda96" stop-opacity=".65"/><stop offset="1" stop-color="#fac186" stop-opacity="0"/></radialGradient>
+<linearGradient id="ridge" x2=".3" y2="1"><stop stop-color="#286270"/><stop offset="1" stop-color="#102135"/></linearGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0h1600v1000H0z"/>
+<circle cx="1220" cy="442" r="420" fill="url(#glow)"/>
+<circle cx="1220" cy="442" r="95" fill="#ffe2ae"/>
+<path fill="#455769" d="M0 610L370 362 634 510 780 440 1140 588 1380 481 1600 541V1000H0Z"/>
+<path fill="url(#ridge)" d="M0 510L340 680 623 532 708 570 855 540 1080 651 1600 348V1000H0Z"/>
+<path fill="#112d40" d="M0 408L174 563 383 598 780 754 1170 690 1600 514V1000H0Z"/>
+<path fill="#08192d" d="M0 752Q630 900 1140 758T1600 622V1000H0Z"/>
+</svg>

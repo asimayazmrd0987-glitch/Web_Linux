@@ -18,8 +18,8 @@ import {
 export function Mark() {
   return (
     <svg viewBox="0 0 36 32" width="30" height="28">
-      <path fill="#be95ff" d="M10 2h9L8 30H0zm16 0h9L24 30h-9Z" />
-      <path fill="#ff60c7" d="M18 7 8 20h9l-1 7 12-15h-9Z" />
+      <path fill="#68e1c8" d="M0 30L15 2h6l15 28h-9L18 12 9 30Z" />
+      <path fill="#ffbc74" d="M18 20l6 10H12Z" />
     </svg>
   );
 }

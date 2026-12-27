@@ -1,4 +1,17 @@
-# HyperLinux 2.0
+# Asim OS · Web edition
+
+This preview builds on HyperLinux 2.0. Run it in a desktop browser. The separate [native Debian build](native/README.md) is experimental. See [project status](STATUS.md) for verification and limitations.
+
+## Try the new desktop
+
+Press **Ctrl+K**, type an app name and press Enter.
+
+- **Still Study** pauses selected launcher apps during a timed session, even if you close its window. Click the countdown to pause, extend or end it. The timer uses local browser storage. It covers app windows in this desktop, leaves background processes running and cannot control other tabs or the host OS.
+- **Desktop Modes** offers eight presets, Standard for resetting the mode, a panel palette and reduced motion. These adjust web preferences and shortcuts. Battery and Gaming do not change hardware performance. Privacy hides alerts and shortcuts without locking the desktop.
+- **Subora** offers local rules and links for common questions. It has no language model or cloud connection.
+- **Hardware Center** runs read-only Linux guest commands and provides separate ThinkPad and SIM guidance. Search for WWAN, cellular or modem to open it.
+
+## Linux lab
 
 HyperLinux turns the original Web Linux project into a desktop for learning the Linux command line. The desktop is React. Terminal runs BusyBox ash on a real Alpine-packaged Linux 6.12 x86 kernel inside a v86 WebAssembly worker. The guest has 192 MiB of RAM and no external network connection. All VM assets ship with the site.
 
@@ -10,7 +23,7 @@ HyperLinux turns the original Web Linux project into a desktop for learning the 
 4. Use **Check work** after each task. The checks look at the guest's files and modes. The exercises cover navigation, hidden files, permissions, processes, log review, pipelines, integrity checking, shell scripts, archives and reporting. Logs and reports are synthetic. The missions are guided practice and have simple checks, not an exam.
 5. Use **Settings → Save now** and **Export home** for a local .tar.gz backup. File downloads are also available in Files.
 
-Press Ctrl+K to search 42 launchers, Ctrl+Alt+T for the shell, Ctrl+C to interrupt, Tab to complete a path and Up for history. Type `guide` for examples, `neofetch` for guest information and `busybox` to list installed tools. Use + Console for a second independent shell. The two shells share files and processes. Closing the terminal hides it, preserving your session. Use Power → Restart Linux to end the running sessions.
+Press Ctrl+K to search the launchers, Ctrl+Alt+T for the shell, Ctrl+C to interrupt, Tab to complete a path and Up for history. Type `guide` for examples, `neofetch` for guest information and `busybox` to list installed tools. Use + Console for a second independent shell. The two shells share files and processes. Closing the terminal hides it, preserving your session. Use Power → Restart Linux to end the running sessions.
 
 Drag a title bar to move a window. Double-click it to maximize and drag the lower-right corner to resize. The numbered buttons select workspaces. Applications have a single instance and follow you if you reopen them on another workspace. A right-click on the desktop brings up quick actions. The sound toggle controls notification chimes.
 

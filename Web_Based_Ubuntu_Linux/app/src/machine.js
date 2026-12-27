@@ -76,7 +76,7 @@ function rpc(command) {
       const alarm = setTimeout(() => {
         pending.delete(id);
         reject(Error("Guest timed out. Restart from the power menu."));
-      }, 18000);
+      }, 35000);
       pending.set(id, (code, out) => {
         clearTimeout(alarm);
         code ? reject(Error(out.trim() || "Operation failed")) : resolve(out);
@@ -164,7 +164,7 @@ export function boot() {
     if (worker === w) change({ status: "Boot failed · Retry", ready: false });
   };
   w.onerror = fail;
-  failTimer = setTimeout(fail, 45000);
+  failTimer = setTimeout(fail, 120000);
   w.onmessage = ({ data: d }) => {
     if (w !== worker) return;
     if (d.bytes) {

@@ -1,0 +1,155 @@
+.hyper .bar,
+.hyper .dock,
+.hyper .titlebar {
+  background: #091c29ed;
+}
+.hyper .desks .current,
+.hyper .bar .study-time {
+  background: #73e2c6;
+  color: #082c30;
+  padding: 0 7px;
+}
+.hyper .mode-key {
+  color: #8df4d8;
+  padding: 0 10px;
+  border: 1px solid #67e0cc55;
+}
+.hyper .dock {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  justify-content: flex-start;
+}
+.hyper .dock button {
+  flex: none;
+}
+.hyper button:focus-visible {
+  outline: 2px solid #63efde;
+  outline-offset: -2px;
+}
+.asim-panel,
+.study-cover {
+  height: 100%;
+  overflow: auto;
+  background:
+    radial-gradient(ellipse at top right, #21475355, transparent 60%), #0c1d29;
+  color: #ebfcff;
+  padding: clamp(16px, 4vw, 34px);
+  line-height: 1.55;
+}
+.asim-panel small {
+  color: #70dac5;
+  letter-spacing: 0.16em;
+  font-size: 11px;
+  font-weight: bold;
+}
+.asim-panel h2,
+.study-cover h2 {
+  font-size: 30px;
+  letter-spacing: -0.04em;
+  font-weight: bold;
+}
+.asim-panel p,
+.study-cover p {
+  margin: 8px 0 20px;
+  opacity: 0.87;
+  max-width: 60ch;
+}
+.asim-panel h3 {
+  margin: 20px 0 8px;
+  font-weight: bold;
+}
+.asim-panel button,
+.study-cover button,
+.asim-panel input {
+  background: #83cad715;
+  border: 1px solid #93d5e744;
+  border-radius: 11px;
+  margin: 4px 6px 4px 0;
+  padding: 9px 14px;
+  color: inherit;
+}
+.asim-panel input[type="number"] {
+  width: 100px;
+}
+.asim-panel form input {
+  width: min(100%, 395px);
+}
+.asim-panel button:hover,
+.study-cover button:hover {
+  background: #77d8d333;
+}
+.asim-panel button[aria-pressed="true"],
+.asim-panel .primary,
+.study-cover button {
+  background: #75e4c7;
+  color: #062d32;
+  font-weight: bold;
+}
+.asim-panel button:disabled {
+  opacity: 0.5;
+}
+.asim-panel summary {
+  cursor: pointer;
+}
+.asim-panel pre {
+  overflow: auto;
+  background: #041a26;
+  color: #9af6cd;
+  padding: 12px;
+}
+.count {
+  display: block;
+  font-size: 54px;
+  font-variant-numeric: tabular-nums;
+}
+.hyper[data-mode="Battery"] {
+  background-image: none !important;
+}
+.hyper:is([data-mode="Battery"], [data-reduce="true"]) * {
+  transition: none !important;
+  animation: none !important;
+  backdrop-filter: none !important;
+}
+.hyper:is(
+    [data-mode="Privacy"],
+    [data-mode="Presentation"],
+    [data-mode="Deep Work"]
+  )
+  .shortcuts {
+  display: none;
+}
+.hyper[data-mode="Reading"] {
+  filter: sepia(0.32);
+}
+.hyper[data-tone="Day"] .asim-panel,
+.hyper[data-tone="Day"] .study-cover {
+  background: #eff8f6;
+  color: #112e38;
+}
+.hyper[data-tone="Day"] .asim-panel small {
+  color: #056358;
+}
+.hyper[data-tone="Contrast"] :is(.bar, .dock, .titlebar, .asim-panel) {
+  background: black;
+  color: white;
+  border: 1px solid white;
+}
+@media (max-width: 1000px) {
+  .hyper .mode-key {
+    display: none;
+  }
+}
+@media (max-width: 540px) {
+  .hyper:has(.study-time) .time {
+    display: none;
+  }
+  .hyper .dock .hyper-icon {
+    width: 8vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hyper * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

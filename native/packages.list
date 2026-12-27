@@ -1,0 +1,6 @@
+linux-image-amd64 live-boot live-config live-config-systemd systemd-sysv
+kde-plasma-desktop sddm plasma-nm plasma-pa kwin-wayland
+network-manager modemmanager bluez bluedevil pipewire-audio wireplumber
+firefox-esr konsole dolphin kate okular kcalc kde-spectacle
+orca fonts-noto-core fonts-noto-color-emoji
+apparmor polkit-kde-agent-1 power-profiles-daemon upower

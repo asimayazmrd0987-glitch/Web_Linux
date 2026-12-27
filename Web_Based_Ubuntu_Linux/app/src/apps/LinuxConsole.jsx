@@ -61,7 +61,7 @@ function fetchInfo(term) {
       "OS       HyperLinux 2.0",
       "Kernel   Linux 6.12.120",
       "Shell    BusyBox ash",
-      "Desktop  Neon",
+      "Desktop  Asim OS Web",
       "Memory   192 MiB",
       "Arch     i686",
     ].map((t) => paint(183, t.slice(0, 9)) + t.slice(9)),

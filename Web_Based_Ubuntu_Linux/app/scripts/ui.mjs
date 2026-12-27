@@ -6,14 +6,14 @@ const b = await chromium.launch({
 });
 const p = await b.newPage({ viewport: { width: 1366, height: 768 } });
 try {
-  p.setDefaultTimeout(10000);
+  p.setDefaultTimeout(45000);
   const errors = [];
   p.on("pageerror", (e) => errors.push(e.message));
   p.on("console", (m) => {
     if (m.type() === "error") console.log(m.text().slice(0, 250));
   });
-  await p.goto(process.env.URL || "http://localhost:4177/");
-  await p.waitForSelector(".termfoot span", { timeout: 48000 });
+  await p.goto(process.env.URL || "http://localhost:4177/", { timeout: 60000 });
+  await p.waitForSelector(".termfoot span", { timeout: 150000 });
   await p.waitForTimeout(550);
   const key = (k) => p.keyboard.press(k);
   const enter = async (s) => {

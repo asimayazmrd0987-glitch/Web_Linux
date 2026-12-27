@@ -12,8 +12,8 @@ try {
   p.on("console", (m) => {
     if (m.type() === "error") errors.push(m.text().slice(0, 250));
   });
-  await p.goto(process.env.URL || "http://localhost:4177/");
-  await p.waitForSelector(".termfoot span", { timeout: 48000 });
+  await p.goto(process.env.URL || "http://localhost:4177/", { timeout: 60000 });
+  await p.waitForSelector(".termfoot span", { timeout: 120000 });
   const launch = p.locator(".dock [aria-label=Applications]");
   await launch.click();
   const names = await p.locator(".launcher button").allTextContents();

@@ -25,8 +25,11 @@ const AppLauncher = memo(function AppLauncher() {
 
   useEffect(() => {
     if (appLauncherOpen) {
-      setSearchQuery('');
-      setTimeout(() => inputRef.current?.focus(), 100);
+      const frame = requestAnimationFrame(() => {
+        setSearchQuery('');
+        inputRef.current?.focus();
+      });
+      return () => cancelAnimationFrame(frame);
     }
   }, [appLauncherOpen]);
 

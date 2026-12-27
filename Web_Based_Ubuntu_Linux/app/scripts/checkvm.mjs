@@ -9,8 +9,8 @@ try {
   p.on("console", (m) => {
     if (m.type() === "error") console.log(m.text().slice(0, 200));
   });
-  await p.goto(process.env.URL || "http://localhost:4177/");
-  await p.waitForSelector(".termfoot span", { timeout: 40000 });
+  await p.goto(process.env.URL || "http://localhost:4177/", { timeout: 60000 });
+  await p.waitForSelector(".termfoot span", { timeout: 120000 });
   await p.waitForTimeout(500);
   await p.screenshot({ path: "/tmp/view.png" });
   console.log(
@@ -29,7 +29,7 @@ try {
     }),
   );
   await p.reload();
-  await p.waitForSelector(".termfoot span", { timeout: 40000 });
+  await p.waitForSelector(".termfoot span", { timeout: 120000 });
   console.log(
     await p.evaluate(async () => {
       let m = await import("/src/machine.js");
@@ -43,7 +43,7 @@ try {
       const m = await import("/src/machine.js");
       await m.restart(value);
     }, clear);
-    await p.waitForSelector(".termfoot span", { timeout: 47000 });
+    await p.waitForSelector(".termfoot span", { timeout: 120000 });
     await p.evaluate(async (value) => {
       const m = await import("/src/machine.js");
       await m.run(

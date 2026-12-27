@@ -3,7 +3,7 @@
 // ============================================================
 
 import { useState, useCallback } from 'react';
-import {run,quote,home,storeFile,notify} from '../machine';
+import {run,quote,home,notify} from '../machine';
 import {
   Wand2, Minimize2, Check, X, Copy, Download,
   ChevronRight, ChevronDown, Search, FileUp, Trash2,

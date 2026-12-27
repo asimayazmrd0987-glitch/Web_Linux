@@ -53,7 +53,7 @@ export default function Reminders() {
   const todayStr = now.toISOString().split('T')[0];
 
   const filtered = useMemo(() => {
-    let list = reminders;
+    const list = reminders;
     switch (filter) {
       case 'today':
         return list.filter(r => r.date === todayStr && !r.completed);

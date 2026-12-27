@@ -41,8 +41,8 @@ export default function Drawing() {
   const [isDrawing, setIsDrawing] = useState(false);
   const [startPoint, setStartPoint] = useState<Point | null>(null);
   const [showGrid, setShowGrid] = useState(false);
-  const [bgColor, _setBgColor] = useState('#FFFFFF');
-  const [canvasSize, _setCanvasSize] = useState({ width: 800, height: 500 });
+  const [bgColor] = useState('#FFFFFF');
+  const [canvasSize] = useState({ width: 800, height: 500 });
   const lastPoint = useRef<Point | null>(null);
   const [textInput, setTextInput] = useState('');
   const [textPos, setTextPos] = useState<Point | null>(null);
@@ -57,8 +57,13 @@ export default function Drawing() {
     canvas.height = canvasSize.height;
     ctx.fillStyle = bgColor;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    saveHistory();
-  }, []);
+    const data = canvas.toDataURL();
+    const frame = requestAnimationFrame(() => {
+      setHistory([{data}]);
+      setHistoryIndex(0);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [bgColor, canvasSize.width, canvasSize.height]);
 
   const saveHistory = useCallback(() => {
     const canvas = canvasRef.current;

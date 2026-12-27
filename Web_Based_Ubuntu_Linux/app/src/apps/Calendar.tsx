@@ -189,7 +189,7 @@ const Calendar: React.FC = () => {
       days.push({ d: i, isCurrent: true, isToday: dk === todayKey });
     }
     return days;
-  }, [year, month]);
+  }, [year, month, todayKey]);
 
   return (
     <div className="flex h-full" style={{ background: 'var(--bg-window)' }}>

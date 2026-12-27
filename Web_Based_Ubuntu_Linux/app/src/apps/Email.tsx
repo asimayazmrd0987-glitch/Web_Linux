@@ -28,7 +28,7 @@ const INITIAL_EMAILS: Email[] = [
   {
     id: '1', from: 'UbuntuOS Team', fromEmail: 'team@ubuntuos.local',
     to: ['user@ubuntuos.local'], subject: 'Welcome to UbuntuOS!',
-    body: 'Welcome to your new UbuntuOS web desktop experience.\n\nWe hope you enjoy exploring all the features and apps. This is a fully functional web-based operating system that runs entirely in your browser.\n\nFeatures include:\n- 50+ built-in applications\- Virtual file system with localStorage persistence\n- Window management with drag, resize, minimize, maximize\n- Customizable desktop with wallpapers and themes\n\nHappy computing!\nThe UbuntuOS Team',
+    body: 'Welcome to your new UbuntuOS web desktop experience.\n\nWe hope you enjoy exploring all the features and apps. This is a fully functional web-based operating system that runs entirely in your browser.\n\nFeatures include:\n- 50+ built-in applications- Virtual file system with localStorage persistence\n- Window management with drag, resize, minimize, maximize\n- Customizable desktop with wallpapers and themes\n\nHappy computing!\nThe UbuntuOS Team',
     date: '2024-01-15T09:00:00', folder: 'inbox', isRead: false, isStarred: true, labels: ['important'],
   },
   {

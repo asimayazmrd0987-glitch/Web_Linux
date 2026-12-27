@@ -150,34 +150,6 @@ export default function Sudoku() {
     return () => clearInterval(interval);
   }, [state.gameState]);
 
-  // Keyboard input
-  useEffect(() => {
-    const handleKey = (e: KeyboardEvent) => {
-      if (state.gameState !== 'playing' || !state.selectedCell) return;
-      const [r, c] = state.selectedCell;
-      if (e.key >= '1' && e.key <= '9') {
-        handleNumberInput(parseInt(e.key, 10));
-      } else if (e.key === 'Backspace' || e.key === 'Delete') {
-        handleNumberInput(null);
-      } else if (e.key === 'n' || e.key === 'N') {
-        setState(s => ({ ...s, notesMode: !s.notesMode }));
-      } else if (e.key === 'ArrowUp') {
-        setState(s => ({ ...s, selectedCell: [Math.max(0, r - 1), c] }));
-      } else if (e.key === 'ArrowDown') {
-        setState(s => ({ ...s, selectedCell: [Math.min(8, r + 1), c] }));
-      } else if (e.key === 'ArrowLeft') {
-        setState(s => ({ ...s, selectedCell: [r, Math.max(0, c - 1)] }));
-      } else if (e.key === 'ArrowRight') {
-        setState(s => ({ ...s, selectedCell: [r, Math.min(8, c + 1)] }));
-      }
-    };
-    const handleKeyFocused = (e: KeyboardEvent) => {
-      if (document.querySelector('.app-sudoku.focus') && !document.querySelector('.popup')) handleKey(e);
-    };
-    window.addEventListener('keydown', handleKeyFocused);
-    return () => window.removeEventListener('keydown', handleKeyFocused);
-  }, [state.gameState, state.selectedCell, state.notesMode]);
-
   const startGame = useCallback((difficulty: number) => {
     const { puzzle, solution } = createPuzzle(difficulty);
     setState({
@@ -235,6 +207,36 @@ export default function Sudoku() {
 
     setState(s => ({ ...s, board: newBoard, errors: newErrors, gameState: won ? 'won' : s.gameState }));
   }, [state.selectedCell, state.notesMode, state.board, state.difficulty, state.timer]);
+
+  // Keyboard input
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => {
+      if (state.gameState !== 'playing' || !state.selectedCell) return;
+      const [r, c] = state.selectedCell;
+      if (e.key >= '1' && e.key <= '9') {
+        handleNumberInput(parseInt(e.key, 10));
+      } else if (e.key === 'Backspace' || e.key === 'Delete') {
+        handleNumberInput(null);
+      } else if (e.key === 'n' || e.key === 'N') {
+        setState(s => ({ ...s, notesMode: !s.notesMode }));
+      } else if (e.key === 'ArrowUp') {
+        setState(s => ({ ...s, selectedCell: [Math.max(0, r - 1), c] }));
+      } else if (e.key === 'ArrowDown') {
+        setState(s => ({ ...s, selectedCell: [Math.min(8, r + 1), c] }));
+      } else if (e.key === 'ArrowLeft') {
+        setState(s => ({ ...s, selectedCell: [r, Math.max(0, c - 1)] }));
+      } else if (e.key === 'ArrowRight') {
+        setState(s => ({ ...s, selectedCell: [r, Math.min(8, c + 1)] }));
+      }
+    };
+    const handleKeyFocused = (e: KeyboardEvent) => {
+      if (document.querySelector('.app-sudoku.focus') && !document.querySelector('.popup')) handleKey(e);
+    };
+    window.addEventListener('keydown', handleKeyFocused);
+    return () => window.removeEventListener('keydown', handleKeyFocused);
+  }, [state.gameState, state.selectedCell, state.notesMode, handleNumberInput]);
+
+
 
   const handleHint = useCallback(() => {
     if (!state.selectedCell || state.hintsUsed >= 3) return;

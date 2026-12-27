@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Asim Mobile Broadband
+Name[ur]=موبائل براڈبینڈ
+Terminal=false
+Icon=network-cellular
+Exec=/usr/local/bin/asim-hardware --gui
+Categories=System;Network;
+Keywords=WWAN;SIM;Ufone;LTE;mobile;

@@ -124,7 +124,7 @@ const SystemMonitor: React.FC = () => {
   }, [processes]);
 
   const filteredProcesses = useMemo(() => {
-    let filtered = processes.filter(p =>
+    const filtered = processes.filter(p =>
       p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       String(p.pid).includes(searchQuery)
     );
@@ -146,7 +146,7 @@ const SystemMonitor: React.FC = () => {
     setSelectedPid(null);
   };
 
-  const SortHeader: React.FC<{ label: string; col: typeof sortBy }> = ({ label, col }) => (
+  const renderSortHeader = ({ label, col }: { label: string; col: typeof sortBy }) => (
     <button
       onClick={() => handleSort(col)}
       className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -212,10 +212,10 @@ const SystemMonitor: React.FC = () => {
             <table className="w-full">
               <thead className="sticky top-0" style={{ background: 'var(--bg-titlebar)' }}>
                 <tr>
-                  <th className="text-left px-3 py-2"><SortHeader label="Name" col="name" /></th>
-                  <th className="text-left px-3 py-2"><SortHeader label="PID" col="pid" /></th>
-                  <th className="text-left px-3 py-2"><SortHeader label="CPU%" col="cpu" /></th>
-                  <th className="text-left px-3 py-2"><SortHeader label="Memory" col="memory" /></th>
+                  <th className="text-left px-3 py-2">{renderSortHeader({label:'Name', col:'name'})}</th>
+                  <th className="text-left px-3 py-2">{renderSortHeader({label:'PID', col:'pid'})}</th>
+                  <th className="text-left px-3 py-2">{renderSortHeader({label:'CPU%', col:'cpu'})}</th>
+                  <th className="text-left px-3 py-2">{renderSortHeader({label:'Memory', col:'memory'})}</th>
                   <th className="text-left px-3 py-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">Status</th>
                   <th className="text-left px-3 py-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">User</th>
                 </tr>

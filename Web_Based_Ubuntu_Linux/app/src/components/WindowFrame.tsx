@@ -97,16 +97,6 @@ const WindowFrame = memo(function WindowFrame({ window: win, children }: WindowF
     [isMaximized, getEdge, win.size, win.position]
   );
 
-  const getCursor = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    if (isMaximized) return 'default';
-    const edge = getEdge(e);
-    const cursors: Record<string, string> = {
-      n: 'n-resize', s: 's-resize', e: 'e-resize', w: 'w-resize',
-      nw: 'nw-resize', ne: 'ne-resize', sw: 'sw-resize', se: 'se-resize',
-    };
-    return cursors[edge] || 'default';
-  }, [isMaximized, getEdge]);
-
   const [snapPreview, setSnapPreview] = useState<'left' | 'right' | 'top' | null>(null);
 
   // ---- Global mouse events for drag/resize ----

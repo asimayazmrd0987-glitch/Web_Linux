@@ -1,4 +1,17 @@
-# HyperLinux 2.0
+# Asim OS · Web edition
+
+This preview builds on HyperLinux 2.0. Run it in a desktop browser. The separate [native Debian build](native/README.md) is experimental. See [project status](STATUS.md) for verification and limitations.
+
+## Try the new desktop
+
+Press **Ctrl+K**, type an app name and press Enter.
+
+- **Still Study** pauses selected launcher apps during a timed session, even if you close its window. Click the countdown to pause, extend or end it. The timer uses local browser storage. You can opt into a local history of up to 50 session endings and clear it at any time. It covers app windows in this desktop, leaves background processes running and cannot control other tabs or the host OS.
+- **Desktop Modes** offers eight presets, Standard for resetting the mode, a panel palette and reduced motion. These adjust web preferences and shortcuts. Battery and Gaming do not change hardware performance. Privacy hides alerts and shortcuts without locking the desktop.
+- **Subora** offers local rules and links for common questions. It can also query an already installed browser model through the optional LanguageModel API. Open On-device AI and click Ask local model. No model download, shell access or cloud service is used.
+- **Hardware Center** runs read-only Linux guest commands and provides separate ThinkPad and SIM guidance. Search for WWAN, cellular or modem to open it.
+
+## Linux lab
 
 HyperLinux turns the original Web Linux project into a desktop for learning the Linux command line. The desktop is React. Terminal runs BusyBox ash on a real Alpine-packaged Linux 6.12 x86 kernel inside a v86 WebAssembly worker. The guest has 192 MiB of RAM and no external network connection. All VM assets ship with the site.
 
@@ -10,7 +23,7 @@ HyperLinux turns the original Web Linux project into a desktop for learning the 
 4. Use **Check work** after each task. The checks look at the guest's files and modes. The exercises cover navigation, hidden files, permissions, processes, log review, pipelines, integrity checking, shell scripts, archives and reporting. Logs and reports are synthetic. The missions are guided practice and have simple checks, not an exam.
 5. Use **Settings → Save now** and **Export home** for a local .tar.gz backup. File downloads are also available in Files.
 
-Press Ctrl+K to search 42 launchers, Ctrl+Alt+T for the shell, Ctrl+C to interrupt, Tab to complete a path and Up for history. Type `guide` for examples, `neofetch` for guest information and `busybox` to list installed tools. Use + Console for a second independent shell. The two shells share files and processes. Closing the terminal hides it, preserving your session. Use Power → Restart Linux to end the running sessions.
+Press Ctrl+K to search the launchers, Ctrl+Alt+T for the shell, Ctrl+C to interrupt, Tab to complete a path and Up for history. Type `guide` for examples, `neofetch` for guest information and `busybox` to list installed tools. Use + Console for a second independent shell. The two shells share files and processes. Closing the terminal hides it, preserving your session. Use Power → Restart Linux to end the running sessions.
 
 Drag a title bar to move a window. Double-click it to maximize and drag the lower-right corner to resize. The numbered buttons select workspaces. Applications have a single instance and follow you if you reopen them on another workspace. A right-click on the desktop brings up quick actions. The sound toggle controls notification chimes.
 
@@ -53,3 +66,9 @@ The UI test exercises both consoles, file editing, the first mission, workspaces
 ## VM maintenance
 
 The app includes ready-to-serve assets under public/vm. To change the guest startup, edit scripts/init. Extract the static x86 bin/busybox.static from the version in public/vm/SOURCES.txt and run `python3 scripts/rootfs.py /path/to/busybox.static` from the app directory. Use the listed Alpine kernel package's boot/vmlinuz-virt. The matching kernel config is in scripts/kernel.config. Copy libv86.js, v86.wasm and v86-fallback.wasm together from the pinned npm v86 build. Refresh checksums after changing assets and retest both shells and restore.
+
+## Desktop shortcuts
+
+With a window active on a wide screen, press **Ctrl + Alt + Left** or **Right** to tile it, **Ctrl + Alt + Up** to maximize and **Ctrl + Alt + Down** to return to its saved geometry. The browser or host desktop can reserve these shortcuts. Desktop Modes includes a short English and Urdu guide.
+
+Without an installed browser model, Subora continues to suggest actions through offline rules. Model output is displayed as plain text. Verify suggestions before acting. The local model has no access to guest files, messages, hardware or terminal execution.

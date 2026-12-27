@@ -3,13 +3,13 @@ import { useEffect, useState, useRef } from "react";
 export function Player({ video = false }) {
   const [files, set] = useState<File[]>([]),
     [index, pick] = useState(0);
-  const [src, load] = useState("");
+  const player = useRef<HTMLMediaElement | null>(null);
   const track = files[index],
     Tag = video ? "video" : "audio";
   useEffect(() => {
-    if (!track) return;
+    if (!track || !player.current) return;
     const url = URL.createObjectURL(track);
-    load(url);
+    player.current.src = url;
     return () => URL.revokeObjectURL(url);
   }, [track]);
   return (
@@ -27,13 +27,13 @@ export function Player({ video = false }) {
           }
         }}
       />
-      {src && (
+      {track && (
         <Tag
           className="my-4 w-full max-h-[50%]"
-          key={src}
+          ref={node => { player.current = node; }}
           controls
           autoPlay
-          src={src}
+
           onEnded={() => {
             if (index < files.length - 1) pick(index + 1);
           }}

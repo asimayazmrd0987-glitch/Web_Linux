@@ -1,6 +1,6 @@
-import { useState, useEffect, useRef, useCallback, type ReactElement } from 'react';
+import { useState, useEffect, useRef, type ReactElement } from 'react';
 import {
-  Wifi, Activity, Globe, Server, Search, Play, X, Loader2,
+  Activity, Globe, Server, Search, Play, X, Loader2,
   CheckCircle, XCircle, HelpCircle
 } from 'lucide-react';
 
@@ -84,7 +84,7 @@ const generateTraceroute = (host: string): TraceHop[] => {
   return hops;
 };
 
-const generatePortScan = (host: string): PortResult[] => {
+const generatePortScan = (): PortResult[] => {
   return COMMON_PORTS.map(cp => {
     const rand = Math.random();
     let status: 'open' | 'closed' | 'filtered';
@@ -164,7 +164,7 @@ export default function NetworkTools() {
     setIsRunning(true);
     setPortResults([]);
     setLiveOutput([`Starting port scan on ${target}...`, `Scanning ${COMMON_PORTS.length} common ports...`]);
-    const results = generatePortScan(target);
+    const results = generatePortScan();
     for (let i = 0; i < results.length; i++) {
       await new Promise(r => setTimeout(r, 200 + Math.random() * 300));
       setPortResults(prev => [...prev, results[i]]);

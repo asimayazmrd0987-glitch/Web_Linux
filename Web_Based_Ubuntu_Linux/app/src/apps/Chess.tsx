@@ -1,5 +1,19 @@
+const evaluateBoard = (board: (ChessPiece | null)[][]): number => {
+    let score = 0;
+    for (let r = 0; r < 8; r++) {
+      for (let c = 0; c < 8; c++) {
+        const piece = board[r][c];
+        if (!piece) continue;
+        const value = PIECE_VALUES[piece.type];
+        if (piece.color === 'b') score += value;
+        else score -= value;
+      }
+    }
+    return score;
+  };
+
 import { useState, useCallback } from 'react';
-import { RotateCcw, ChevronLeft, Crown } from 'lucide-react';
+import { RotateCcw, ChevronLeft } from 'lucide-react';
 
 type PieceType = 'p' | 'n' | 'b' | 'r' | 'q' | 'k';
 type PieceColor = 'w' | 'b';
@@ -263,7 +277,6 @@ export default function Chess() {
   });
 
   const [mode, setMode] = useState<'pvp' | 'ai'>('pvp');
-  const [aiDepth, setAiDepth] = useState(2);
 
   const handleSquareClick = useCallback((row: number, col: number) => {
     if (state.gameStatus === 'checkmate' || state.gameStatus === 'stalemate') return;
@@ -282,7 +295,7 @@ export default function Chess() {
         const movingPiece = newBoard[sr][sc]!;
         const capturedPiece = newBoard[row][col];
         let newEnPassant: [number, number] | null = null;
-        let newCastling = { ...state.castlingRights };
+        const newCastling = { ...state.castlingRights };
         let notation = '';
 
         // Handle special moves
@@ -423,19 +436,7 @@ export default function Chess() {
     }
   });
 
-  const evaluateBoard = (board: (ChessPiece | null)[][]): number => {
-    let score = 0;
-    for (let r = 0; r < 8; r++) {
-      for (let c = 0; c < 8; c++) {
-        const piece = board[r][c];
-        if (!piece) continue;
-        const value = PIECE_VALUES[piece.type];
-        if (piece.color === 'b') score += value;
-        else score -= value;
-      }
-    }
-    return score;
-  };
+
 
   const undoMove = useCallback(() => {
     if (state.moveHistory.length === 0) return;

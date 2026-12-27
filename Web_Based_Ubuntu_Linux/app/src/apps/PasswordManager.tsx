@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import {
   Lock, Unlock, Plus, X, Search, Eye, EyeOff, Copy, Trash2, Edit2,
-  RefreshCw, ArrowLeft, Shield, KeyRound
+  RefreshCw, Shield, KeyRound
 } from 'lucide-react';
 
 interface PasswordEntry {

@@ -1,7 +1,7 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState } from 'react';
 import {
-  Server, Upload, Download, FolderPlus, Trash2, RefreshCw, ChevronRight,
-  File, Folder, HardDrive, Globe, Link, Unlink, X, Check
+  Server, Upload, Download, RefreshCw, ChevronRight,
+  File, Folder, HardDrive, Globe, Link, Unlink, Check
 } from 'lucide-react';
 import { useFileSystem } from '@/hooks/useFileSystem';
 
@@ -60,23 +60,14 @@ export default function FtpClient() {
   const [password, setPassword] = useState('password');
   const [remoteFiles] = useState<RemoteFile[]>(generateMockRemoteFiles);
   const [remotePath, setRemotePath] = useState<string>('remote-root');
-  const [localPath, setLocalPath] = useState<string | null>(null);
+  const [selectedPath, setLocalPath] = useState<string | null>(null);
   const [transfers, setTransfers] = useState<TransferItem[]>([]);
   const [selectedLocal, setSelectedLocal] = useState<string | null>(null);
   const [selectedRemote, setSelectedRemote] = useState<string | null>(null);
-  const [showNewFolder, setShowNewFolder] = useState(false);
-  const [newFolderName, setNewFolderName] = useState('');
 
-  useEffect(() => {
-    const rootNode = Object.values(fs.nodes).find(n => n.parentId === null);
-    if (rootNode) {
-      const userNode = getChildren(rootNode.id).find(n => n.name === 'home');
-      if (userNode) {
-        const homeChild = getChildren(userNode.id).find(n => n.name === 'user');
-        if (homeChild) setLocalPath(homeChild.id);
-      }
-    }
-  }, [fs, getChildren]);
+  const root = Object.values(fs.nodes).find(n => n.parentId === null);
+  const home = root && getChildren(root.id).find(n => n.name === 'home');
+  const localPath = selectedPath ?? (home && getChildren(home.id).find(n => n.name === 'user')?.id);
 
   const localNodes = localPath ? getChildren(localPath) : [];
   const currentRemote = remoteFiles.filter(r => r.parentId === remotePath);

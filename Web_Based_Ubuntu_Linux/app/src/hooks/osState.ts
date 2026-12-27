@@ -2,7 +2,7 @@
 // OS State Management — React Context + useReducer
 // ============================================================
 
-import React, { createContext, useContext, useReducer, useCallback } from 'react';
+import React, { createContext, useContext, useCallback } from 'react';
 import type { OSState, OSAction, Window, DesktopIcon, Notification, DockItem, WindowState, Theme } from '@/types';
 import { APP_REGISTRY, getAppById, getDefaultDockApps } from '@/apps/registry';
 
@@ -76,7 +76,7 @@ const loadTheme = (): Theme => {
   };
 };
 
-const initialState: OSState = {
+export const initialState: OSState = {
   bootPhase: 'off',
   auth: { isAuthenticated: false, isGuest: false, userName: 'User' },
   windows: [],
@@ -101,7 +101,7 @@ const initialState: OSState = {
 };
 
 // ---- Reducer ----
-function osReducer(state: OSState, action: OSAction): OSState {
+export function osReducer(state: OSState, action: OSAction): OSState {
   switch (action.type) {
     case 'SET_BOOT_PHASE': {
       return { ...state, bootPhase: action.phase };
@@ -538,16 +538,7 @@ interface OSContextType {
   dispatch: React.Dispatch<OSAction>;
 }
 
-const OSContext = createContext<OSContextType | null>(null);
-
-export const OSProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [state, dispatch] = useReducer(osReducer, initialState);
-  return (
-    <OSContext.Provider value={{ state, dispatch }}>
-      {children}
-    </OSContext.Provider>
-  );
-};
+export const OSContext = createContext<OSContextType | null>(null);
 
 export const useOS = () => {
   const ctx = useContext(OSContext);

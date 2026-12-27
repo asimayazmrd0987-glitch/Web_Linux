@@ -323,7 +323,7 @@ export default function CodeEditor() {
           error: (...args: unknown[]) => logs.push('[ERROR] ' + args.join(' ')),
           warn: (...args: unknown[]) => logs.push('[WARN] ' + args.join(' ')),
         };
-        // eslint-disable-next-line no-new-func
+
         const fn = new Function('console', activeTab.content);
         fn(customConsole);
         setRunnerOutput(logs.join('\n') || 'Executed successfully with no console output.');

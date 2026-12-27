@@ -39,6 +39,7 @@ import { APP_REGISTRY } from "./apps/registry";
 import { Tools } from "./Tools";
 import "./desktop.css";
 const Legacy = lazy(() => import("./apps/AppRouter"));
+import { Asim, asimApps, keywords, useStudy, icons } from "./Asim";
 const system = {
   terminal: "Terminal",
   filemanager: "Files",
@@ -49,6 +50,7 @@ const system = {
   settings: "Settings",
   browser: "Web Resources",
   trash: "Trash",
+  ...asimApps,
 };
 const classic =
   "calculator calendar notes todo clock spreadsheet reminders whiteboard musicplayer videoplayer imageviewer photoeditor voicerecorder screenrecorder minesweeper snake tetris tictactoe game2048 sudoku chess memory pong solitaire flappybird jsonformatter regextester markdownpreview base64tool colorpalette drawing colorpicker asciiart".split(
@@ -63,11 +65,13 @@ const pins = [
   "browser",
   "texteditor",
   "labs",
+  "study",
   "systemmonitor",
   "settings",
 ];
 const getIcon = (id) =>
   ({
+    ...icons,
     calculator: Calculator,
     calendar: CalendarDays,
     clock: AlarmClock,
@@ -125,7 +129,15 @@ class Catch extends React.Component {
 function Launcher({ open }) {
   const [q, set] = useState("");
   const entries = apps.filter((id) =>
-    (title(id) + " " + id + " " + (registry[id]?.category || ""))
+    (
+      title(id) +
+      " " +
+      id +
+      " " +
+      (registry[id]?.category || "") +
+      " " +
+      (keywords[id] || "")
+    )
       .toLowerCase()
       .includes(q.trim().toLowerCase()),
   );
@@ -199,7 +211,11 @@ export default function App() {
     [size, measure] = useState([innerWidth, innerHeight]),
     [path, edit] = useState(null);
   const [prefs, update] = useState(() =>
-    read("prefs", { wall: "neon.png", zoom: 14, sound: true }),
+    read("prefs", { wall: "dusk.svg", zoom: 14, sound: true }),
+  );
+  const study = useStudy();
+  const quiet = ["Presentation", "Privacy", "Deep Work", "Gaming"].includes(
+    prefs.mode,
   );
   const [W, H] = size;
   const visible = (w) => w.space === space && !w.min;
@@ -267,11 +283,44 @@ export default function App() {
     return () => window.removeEventListener("resize", resize);
   }, []);
   useEffect(() => {
-    if (message && prefs.sound) chime();
+    if (message && !quiet && prefs.sound) chime();
   }, [message]);
   useEffect(() => {
     const launch = (e) => open(e.detail);
     function keys(e) {
+      if (
+        e.ctrlKey &&
+        e.altKey &&
+        top &&
+        !menu &&
+        W > 700 &&
+        H >= 520 &&
+        ["ArrowLeft", "ArrowRight", "ArrowDown", "ArrowUp"].includes(e.key)
+      ) {
+        e.preventDefault();
+        e.stopPropagation();
+        const win = wins.find((w) => w.id === top);
+        const restore = win.restore || {
+          x: win.x,
+          y: win.y,
+          width: win.width,
+          height: win.height,
+        };
+        const width = Math.floor((W - 18) / 2);
+        if (e.key === "ArrowDown")
+          patch(top, { ...restore, restore: null, max: false });
+        else if (e.key === "ArrowUp") patch(top, { restore, max: true });
+        else
+          patch(top, {
+            restore,
+            max: false,
+            width,
+            height: H - 136,
+            x: e.key === "ArrowLeft" ? 6 : W - width - 6,
+            y: 50,
+          });
+        return;
+      }
       if (e.key === "Escape") popup("");
       if (e.ctrlKey && e.altKey && e.code === "KeyT") {
         e.preventDefault();
@@ -308,6 +357,9 @@ export default function App() {
   return (
     <main
       className="hyper"
+      data-mode={prefs.mode}
+      data-tone={prefs.tone}
+      data-reduce={prefs.reduce}
       style={{ backgroundImage: 'url("./' + prefs.wall + '")' }}
       onPointerDown={(e) => {
         if (!e.target.closest(".popup,.bar,.dock")) popup("");
@@ -325,7 +377,7 @@ export default function App() {
       <header className="bar">
         <button className="brand" onClick={() => toggle("launcher")}>
           <Mark />
-          <strong>HyperLinux</strong>
+          <strong>Asim OS</strong>
         </button>
         <div className="desks">
           {[1, 2, 3, 4].map((n) => (
@@ -346,6 +398,18 @@ export default function App() {
           <Clock />
         </button>
         <div className="tray">
+          <button
+            className="mode-key"
+            aria-label="Open desktop modes"
+            onClick={() => open("modes")}
+          >
+            {prefs.mode || "Modes"}
+          </button>
+          {study.session && (
+            <button className="study-time" onClick={() => open("study")}>
+              {study.clock}
+            </button>
+          )}
           <button
             className="runtime"
             onClick={() =>
@@ -385,14 +449,12 @@ export default function App() {
         </div>
       </header>
       <aside className="shortcuts">
-        {["terminal", "filemanager", "labs", "texteditor", "trash"].map(
-          (id) => (
-            <button key={id} onClick={() => open(id)}>
-              <Icon id={id} size={48} />
-              {id === "filemanager" ? "Home" : title(id)}
-            </button>
-          ),
-        )}
+        {["terminal", "filemanager", "labs", "subora", "hardware"].map((id) => (
+          <button key={id} onClick={() => open(id)}>
+            <Icon id={id} size={48} other={getIcon(id)} />
+            {id === "filemanager" ? "Home" : title(id)}
+          </button>
+        ))}
       </aside>
       {wins.map((w, i) => {
         const { id, max } = w,
@@ -473,14 +535,44 @@ export default function App() {
                 </button>
               </div>
             </header>
-            <div className="body">
+            {study.blocks(id) && (
+              <div className="study-cover">
+                <h2>This can wait.</h2>
+                <p>{study.clock} left in Still Study</p>
+                <button onClick={() => open("study")}>Manage session</button>
+              </div>
+            )}
+            <div
+              className="body"
+              inert={study.blocks(id)}
+              style={study.blocks(id) ? { display: "none" } : undefined}
+            >
               <Catch>
                 <Suspense fallback={<div className="pad">Loading…</div>}>
                   {id === "terminal" ? (
                     <Terminal
                       active={top === id && !menu}
                       open={open}
-                      zoom={W < 550 ? 12 : prefs.zoom}
+                      zoom={
+                        prefs.mode === "Reading"
+                          ? 17
+                          : W < 550
+                            ? 12
+                            : prefs.zoom
+                      }
+                    />
+                  ) : asimApps[id] ? (
+                    <Asim
+                      {...{
+                        id,
+                        apps,
+                        title,
+                        study,
+                        open,
+                        prefs,
+                        change,
+                        registry,
+                      }}
                     />
                   ) : system[id] ? (
                     <Tools
@@ -582,7 +674,7 @@ export default function App() {
           <button onClick={() => open("settings")}>Change wallpaper</button>
         </div>
       )}
-      {message && (
+      {message && !["Privacy", "Presentation"].includes(prefs.mode) && (
         <div className="notice" role="status">
           {message}
         </div>

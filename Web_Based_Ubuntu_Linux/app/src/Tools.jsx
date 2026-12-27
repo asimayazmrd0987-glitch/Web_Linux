@@ -36,6 +36,7 @@ import { lessons, guide } from "./training";
 import { typeCommand } from "./apps/LinuxConsole";
 
 const wallpapers = [
+  "dusk.svg",
   "neon.png",
   ..."1080x1920 2560x1600 3200x2000 5120x2880 Ripple dark1 default fg honey leaf light mount nature nerd path ret stars summer tech tree water"
     .split(" ")

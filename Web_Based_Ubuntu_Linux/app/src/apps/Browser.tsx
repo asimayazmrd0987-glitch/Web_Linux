@@ -1,8 +1,7 @@
 import { useState, useEffect, useCallback, memo } from 'react';
 import {
   ArrowLeft, ArrowRight, RefreshCw, Home, Star, Plus, X, Lock, Search,
-  Globe, Youtube, Github, Twitter, Linkedin, ShoppingBag, Newspaper, Code,
-  Download, Loader, Shield, Eye, EyeOff, Monitor, AlertTriangle, Map
+  Globe, Youtube, Github, Twitter, Linkedin, ShoppingBag, Newspaper,   Download, Loader, Shield, Eye, EyeOff, Monitor, AlertTriangle, Map
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
@@ -229,7 +228,7 @@ export default function Browser() {
   const [bookmarks, setBookmarks] = useState<Bookmark[]>(() => { try { return JSON.parse(localStorage.getItem('browser_bookmarks') || '[]'); } catch { return []; } });
   const [downloads, setDownloads] = useState<DownloadItem[]>([]);
   const [showDownloads, setShowDownloads] = useState(false);
-  const [addressBarValue, setAddressBarValue] = useState('');
+  const [draft, setDraft] = useState<{tab: object; value: string} | null>(null);
   const [vpnEnabled, setVpnEnabled] = useState(false);
   const [adBlockerEnabled, setAdBlockerEnabled] = useState(true);
   const [fakeIP] = useState(() => `${Math.floor(Math.random() * 223) + 1}.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}`);
@@ -237,7 +236,7 @@ export default function Browser() {
   const activeTab = tabs.find((t) => t.id === activeTabId) || tabs[0];
 
   useEffect(() => { localStorage.setItem('browser_bookmarks', JSON.stringify(bookmarks)); }, [bookmarks]);
-  useEffect(() => { setAddressBarValue(activeTab.url === 'home' ? '' : activeTab.url); }, [activeTab]);
+  const addressBarValue = draft?.tab === activeTab ? draft.value : activeTab.url === 'home' ? '' : activeTab.url;
 
   const updateActiveTab = useCallback((updates: Partial<Tab>) => {
     setTabs((prev) => prev.map((t) => (t.id === activeTabId ? { ...t, ...updates } : t)));
@@ -323,7 +322,7 @@ export default function Browser() {
         <form onSubmit={(e) => { e.preventDefault(); navigateTo(addressBarValue); }} className="flex-1">
           <div className="flex items-center gap-2 px-3" style={{ height: 32, borderRadius: 16, background: 'var(--bg-input)', border: '1px solid var(--border-default)' }}>
             <Lock size={14} style={{ color: 'var(--accent-success)' }} />
-            <input {...stopGrab} type="text" value={addressBarValue} onChange={(e) => setAddressBarValue(e.target.value)} placeholder="Search or enter address" className="flex-1 bg-transparent outline-none" style={{ color: 'var(--text-primary)', fontSize: '13px' }} />
+            <input {...stopGrab} type="text" value={addressBarValue} onChange={(e) => setDraft({tab: activeTab, value:e.target.value})} placeholder="Search or enter address" className="flex-1 bg-transparent outline-none" style={{ color: 'var(--text-primary)', fontSize: '13px' }} />
           </div>
         </form>
         <button onClick={toggleBookmark} className="p-1.5 rounded hover:bg-[var(--bg-hover)]"><Star size={16} style={{ color: isBookmarked ? 'var(--accent-secondary)' : 'var(--text-secondary)' }} fill={isBookmarked ? 'var(--accent-secondary)' : 'none'} /></button>

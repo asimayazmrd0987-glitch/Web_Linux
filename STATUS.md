@@ -31,3 +31,12 @@ Native work starts at [the live builder](native/README.md). Package names were c
 The new Chromium test against the running guest passed focus controls, app covers, mode changes, help routing, narrow hardware panel layout and read-only diagnostics. The clock fixture passed weekly rollover, persistence across reload, expiry and cancellation. The temporary test server used a symlinked dependency directory and blocked font requests, so these checks used fallback fonts. The full repository lint run reported 151 errors and 8 warnings in existing sources. The repository lint configuration targets TypeScript and does not check the added JSX.
 
 Native configuration generation succeeded with a locally extracted Debian live-build 20250505+deb13u1 package and a relocated VERSION path. The generated configuration selected trixie, amd64, syslinux and grub-efi. No chroot or ISO was created.
+
+## Completed local checks
+
+- The final production build passed TypeScript compilation and Vite bundling.
+- The launcher smoke sweep opened 45 non-terminal apps on the preview during development. This checks loading, not every interaction.
+- The Chromium UI suite passed terminal, files, editor save, mission, settings, monitor, workspaces and second console checks.
+- The Linux guest suite passed all 12 exercises, Unicode file restoration, non-destructive restart and explicit reset.
+
+Earlier concurrent runs timed out during guest startup and operations. Reruns used longer timeouts and a fresh development server for integration tests. Font requests on the isolated test copy returned HTTP 403 as noted above. These results cover local browser checks only, not deployed hosting or physical hardware.

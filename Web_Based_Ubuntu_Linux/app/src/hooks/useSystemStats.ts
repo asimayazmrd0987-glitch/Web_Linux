@@ -32,7 +32,7 @@ export interface BatteryState {
 
 export function useBattery(): BatteryState {
   const [state, setState] = useState<BatteryState>({
-    supported: true,
+    supported: typeof navigator !== 'undefined' && typeof (navigator as NavigatorWithExtras).getBattery === 'function',
     percent: null,
     charging: false,
   });
@@ -40,7 +40,6 @@ export function useBattery(): BatteryState {
   useEffect(() => {
     const nav = navigator as NavigatorWithExtras;
     if (typeof nav.getBattery !== 'function') {
-      setState({ supported: false, percent: null, charging: false });
       return;
     }
 
@@ -128,7 +127,7 @@ export function useNetwork(): NetworkState {
       window.removeEventListener('offline', update);
       nav.connection?.removeEventListener('change', update);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, []);
 
   return state;

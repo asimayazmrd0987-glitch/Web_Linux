@@ -1,5 +1,13 @@
+const revealAllMines = (board: Cell[][]): Cell[][] => {
+    return board.map(row => row.map(cell => {
+      if (cell.isMine && cell.state !== 'flagged') return { ...cell, state: 'revealed' as CellState };
+      if (!cell.isMine && cell.state === 'flagged') return { ...cell, state: 'flagged' as CellState };
+      return { ...cell };
+    }));
+  };
+
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { Bomb, Clock, Flag, RotateCcw } from 'lucide-react';
+import { Bomb, Clock, Flag } from 'lucide-react';
 
 type CellState = 'hidden' | 'revealed' | 'flagged' | 'questioned';
 interface Cell {
@@ -219,16 +227,9 @@ export default function Minesweeper() {
     setBoard(newBoard);
   }, [board, gameState]);
 
-  const revealAllMines = (board: Cell[][]): Cell[][] => {
-    return board.map(row => row.map(cell => {
-      if (cell.isMine && cell.state !== 'flagged') return { ...cell, state: 'revealed' as CellState };
-      if (!cell.isMine && cell.state === 'flagged') return { ...cell, state: 'flagged' as CellState };
-      return { ...cell };
-    }));
-  };
+
 
   const cellSize = difficulty === 0 ? 28 : difficulty === 1 ? 22 : 20;
-  const gridWidth = diff.cols * cellSize;
 
   return (
     <div className="flex flex-col items-center h-full select-none" style={{ background: 'var(--bg-window)', padding: 8 }}>

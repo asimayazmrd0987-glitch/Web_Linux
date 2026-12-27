@@ -48,6 +48,15 @@ export default function Whiteboard() {
   const [textValue, setTextValue] = useState('');
   const [draggedNote, setDraggedNote] = useState<string | null>(null);
   const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
+  useEffect(() => {
+    if (!draggedNote) return;
+    const move = (e:MouseEvent) => setStickyNotes(notes => notes.map(note => note.id === draggedNote ?
+      {...note, x:Math.max(0,e.clientX-dragOffset.x), y:Math.max(0,e.clientY-dragOffset.y)} : note));
+    const end = () => setDraggedNote(null);
+    window.addEventListener('mousemove',move);
+    window.addEventListener('mouseup',end);
+    return () => {window.removeEventListener('mousemove',move);window.removeEventListener('mouseup',end)};
+  }, [draggedNote, dragOffset]);
 
   const getCanvasPoint = useCallback((e: React.MouseEvent) => {
     const canvas = canvasRef.current;
@@ -207,12 +216,7 @@ export default function Whiteboard() {
     // Draw notes
     const container = containerRef.current;
     if (container) {
-      const rect = canvas.getBoundingClientRect();
-      const scaleX = CANVAS_WIDTH / rect.width;
-      const scaleY = CANVAS_HEIGHT / rect.height;
       stickyNotes.forEach(note => {
-        const nx = note.x / scaleX * (rect.width / CANVAS_WIDTH);
-        const ny = note.y / scaleY * (rect.height / CANVAS_HEIGHT);
         ctx.fillStyle = note.color;
         ctx.fillRect(note.x, note.y, 160, 120);
         ctx.fillStyle = '#000';
@@ -302,21 +306,16 @@ export default function Whiteboard() {
         />
         {/* Sticky Notes overlay */}
         {stickyNotes.map(note => {
-          const canvas = canvasRef.current;
-          if (!canvas) return null;
-          const rect = canvas.getBoundingClientRect();
-          const scaleX = rect.width / CANVAS_WIDTH;
-          const scaleY = rect.height / CANVAS_HEIGHT;
-          const displayX = note.x * scaleX;
-          const displayY = note.y * scaleY;
+          const scaleX = 1, scaleY = 1;
+          const displayX = note.x, displayY = note.y;
           return (
             <div
               key={note.id}
               style={{ position: 'absolute', left: displayX, top: displayY, width: 160 * scaleX, minHeight: 100 * scaleY, background: note.color, borderRadius: 4, padding: 8 * scaleX, color: '#000', fontSize: 11 * scaleX, cursor: 'move', zIndex: 10, boxShadow: '0 2px 8px rgba(0,0,0,0.3)' }}
-              onMouseDown={(e) => { setDraggedNote(note.id); setDragOffset({ x: e.clientX, y: e.clientY }); }}
+              onMouseDown={(e) => { setDraggedNote(note.id); setDragOffset({ x: e.clientX-note.x, y: e.clientY-note.y }); }}
               contentEditable
               suppressContentEditableWarning
-              onBlur={(e) => { setStickyNotes(prev => prev.map(n => n.id === note.id ? { ...n, text: e.currentTarget.innerText } : n)); }}
+              onBlur={(e) => { const text = e.currentTarget.innerText; setStickyNotes(prev => prev.map(n => n.id === note.id ? { ...n, text } : n)); }}
             >
               {note.text}
             </div>
@@ -324,7 +323,7 @@ export default function Whiteboard() {
         })}
         {/* Text input overlay */}
         {showTextInput && (
-          <div style={{ position: 'absolute', left: textPos.x * ((canvasRef.current?.getBoundingClientRect().width || CANVAS_WIDTH) / CANVAS_WIDTH), top: textPos.y * ((canvasRef.current?.getBoundingClientRect().height || CANVAS_HEIGHT) / CANVAS_HEIGHT), zIndex: 20 }}>
+          <div style={{ position: 'absolute', left: textPos.x, top: textPos.y }}>
             <input
               value={textValue} onChange={e => setTextValue(e.target.value)} onKeyDown={e => e.key === 'Enter' && addText()} autoFocus
               className="px-1 py-0.5 text-sm outline-none bg-transparent"
@@ -335,7 +334,6 @@ export default function Whiteboard() {
         )}
       </div>
       {/* Global mouse up for dragging */}
-      <div style={{ display: 'none' }} onMouseUp={() => setDraggedNote(null)} />
     </div>
   );
 }

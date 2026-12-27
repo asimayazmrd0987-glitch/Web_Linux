@@ -131,7 +131,6 @@ function getWcagLabel(ratio: number): string {
 export default function ColorPalette() {
   const [baseColor, setBaseColor] = useState('#7C4DFF');
   const [harmonyType, setHarmonyType] = useState<HarmonyType>('complementary');
-  const [colors, setColors] = useState<string[]>(['#7C4DFF', '#FFB84D']);
   const [savedPalettes, setSavedPalettes] = useState<SavedPalette[]>(() => {
     try { return JSON.parse(localStorage.getItem('color_palettes') || '[]'); } catch { return []; }
   });
@@ -141,10 +140,7 @@ export default function ColorPalette() {
   const [exportOpen, setExportOpen] = useState(false);
   const [paletteName, setPaletteName] = useState('');
 
-  useEffect(() => {
-    const palette = generateHarmony(baseColor, harmonyType);
-    setColors(palette);
-  }, [baseColor, harmonyType]);
+  const colors = useMemo(() => generateHarmony(baseColor, harmonyType), [baseColor, harmonyType]);
 
   useEffect(() => {
     localStorage.setItem('color_palettes', JSON.stringify(savedPalettes));

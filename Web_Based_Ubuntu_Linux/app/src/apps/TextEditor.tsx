@@ -171,7 +171,7 @@ const TextEditor: React.FC = () => {
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [activeFile, files]);
+  });
 
   // Highlighted lines
   const renderHighlighted = (line: string, ext: string) => {

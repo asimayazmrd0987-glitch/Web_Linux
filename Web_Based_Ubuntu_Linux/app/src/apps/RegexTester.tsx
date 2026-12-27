@@ -110,7 +110,7 @@ export default function RegexTester() {
   const [showReplace, setShowReplace] = useState(false);
   const [showRef, setShowRef] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [error, setError] = useState('');
+
 
   const flagString = useMemo(() => Array.from(flags).join(''), [flags]);
 
@@ -123,10 +123,10 @@ export default function RegexTester() {
     });
   }, []);
 
-  const matches = useMemo((): MatchResult[] => {
-    if (!pattern || !testString) return [];
+  const {matches,error} = useMemo(() => {
+    if (!pattern || !testString) return {matches:[], error:''};
     try {
-      setError('');
+
       const regex = new RegExp(pattern, flagString);
       const results: MatchResult[] = [];
 
@@ -153,10 +153,9 @@ export default function RegexTester() {
           });
         }
       }
-      return results;
+      return {matches:results,error:''};
     } catch (e) {
-      setError((e as Error).message);
-      return [];
+      return {matches:[],error:(e as Error).message};
     }
   }, [pattern, testString, flags, flagString]);
 

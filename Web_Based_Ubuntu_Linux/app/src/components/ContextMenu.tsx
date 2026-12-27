@@ -2,7 +2,7 @@
 // ContextMenu — Dynamic right-click menu with edge detection
 // ============================================================
 
-import { useEffect, useRef, memo } from 'react';
+import { useLayoutEffect, useEffect, useRef, memo } from 'react';
 import { useOS } from '@/hooks/useOSStore';
 import * as Icons from 'lucide-react';
 import type { LucideProps } from 'lucide-react';
@@ -29,18 +29,18 @@ const ContextMenu = memo(function ContextMenu() {
     };
   }, [contextMenu.visible, dispatch]);
 
-  // Edge detection
-  let x = contextMenu.x;
-  let y = contextMenu.y;
-  if (menuRef.current) {
-    const rect = menuRef.current.getBoundingClientRect();
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-    if (x + rect.width > vw) x = vw - rect.width - 8;
-    if (y + rect.height > vh) y = vh - rect.height - 8;
-    if (x < 8) x = 8;
-    if (y < 8) y = 8;
-  }
+  const {x,y} = contextMenu;
+  useLayoutEffect(() => {
+    const el = menuRef.current;
+    if (!el) return;
+    const place = () => {
+      el.style.left = Math.max(8, Math.min(x, window.innerWidth - el.offsetWidth - 8)) + 'px';
+      el.style.top = Math.max(8, Math.min(y, window.innerHeight - el.offsetHeight - 8)) + 'px';
+    };
+    place();
+    window.addEventListener('resize',place);
+    return () => window.removeEventListener('resize',place);
+  }, [x,y,contextMenu]);
 
   if (!contextMenu.visible) return null;
 

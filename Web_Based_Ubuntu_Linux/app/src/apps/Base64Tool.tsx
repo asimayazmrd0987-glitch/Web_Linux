@@ -2,7 +2,7 @@
 // Base64 Tool — Encode/Decode, JWT, URL, Hex
 // ============================================================
 
-import { useState, useCallback, useMemo } from 'react';
+import { useEffect, useState, useCallback, useMemo } from 'react';
 import {
   ArrowRight, ArrowLeft, Copy, Check,
   Trash2, Clock,
@@ -131,7 +131,7 @@ export default function Base64Tool() {
         setOutput(result);
         addToHistory('hex', input, result);
       }
-    } catch (e) {
+    } catch {
       setError('Invalid hex input');
       setOutput('');
     }
@@ -162,6 +162,11 @@ export default function Base64Tool() {
     setError('');
   }, []);
 
+  const [now, tick] = useState(Date.now);
+  useEffect(() => {
+    const timer = setInterval(() => tick(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, []);
   const byteSize = useMemo(() => new Blob([input]).size, [input]);
   const outSize = useMemo(() => new Blob([output]).size, [output]);
 
@@ -228,7 +233,7 @@ export default function Base64Tool() {
                       {(() => {
                         const exp = getJwtExpiry(decodedJwt.payload);
                         if (!exp) return null;
-                        const isExpired = exp.getTime() < Date.now();
+                        const isExpired = exp.getTime() < now;
                         return (
                           <span className={`text-[10px] px-1.5 py-0.5 rounded ${isExpired ? 'bg-red-500/20 text-red-400' : 'bg-green-500/20 text-green-400'}`}>
                             {isExpired ? 'Expired' : `Exp: ${exp.toLocaleString()}`}

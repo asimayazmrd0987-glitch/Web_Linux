@@ -1,3 +1,18 @@
+const createColumn = (canvasWidth: number, fontSize: number, x?: number): Column => {
+    const c: Column = {
+      x: x !== undefined ? x : Math.floor(Math.random() * (canvasWidth / fontSize)) * fontSize,
+      speed: 0.5 + Math.random() * 1.5,
+      chars: [],
+      y: -Math.random() * 500,
+      length: 10 + Math.floor(Math.random() * 20),
+      opacity: 0.3 + Math.random() * 0.7,
+    };
+    for (let j = 0; j < c.length; j++) {
+      c.chars.push(ALL_CHARS[Math.floor(Math.random() * ALL_CHARS.length)]);
+    }
+    return c;
+  };
+
 import { useState, useEffect, useRef, useCallback } from 'react';
 import {
   Play, Pause, Maximize, Minimize, Droplets
@@ -63,20 +78,7 @@ export default function MatrixRain() {
     }
   }, []);
 
-  const createColumn = (canvasWidth: number, fontSize: number, x?: number): Column => {
-    const c: Column = {
-      x: x !== undefined ? x : Math.floor(Math.random() * (canvasWidth / fontSize)) * fontSize,
-      speed: 0.5 + Math.random() * 1.5,
-      chars: [],
-      y: -Math.random() * 500,
-      length: 10 + Math.floor(Math.random() * 20),
-      opacity: 0.3 + Math.random() * 0.7,
-    };
-    for (let j = 0; j < c.length; j++) {
-      c.chars.push(ALL_CHARS[Math.floor(Math.random() * ALL_CHARS.length)]);
-    }
-    return c;
-  };
+
 
   useEffect(() => {
     const canvas = canvasRef.current;

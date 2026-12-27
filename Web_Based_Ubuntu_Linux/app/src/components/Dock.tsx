@@ -17,7 +17,7 @@ const DynamicIcon = ({ name, ...props }: { name: string } & LucideProps) => {
 const Dock = memo(function Dock() {
   const { state, dispatch } = useOS();
   const { dockItems } = state;
-  const [bouncingItems, setBouncingItems] = useState<Set<string>>(new Set());
+  const bouncingItems = new Set(dockItems.filter(d => d.bounce).map(d => d.appId));
   const [hoveredApp, setHoveredApp] = useState<string | null>(null);
   const [, setTooltipPos] = useState({ x: 0, y: 0 });
 
@@ -25,9 +25,7 @@ const Dock = memo(function Dock() {
   useEffect(() => {
     const bouncing = dockItems.filter((d) => d.bounce).map((d) => d.appId);
     if (bouncing.length > 0) {
-      setBouncingItems((prev) => new Set([...prev, ...bouncing]));
-      dispatch({ type: 'BOUNCE_DOCK_ITEM', appId: bouncing[0] });
-      const timer = setTimeout(() => setBouncingItems(new Set()), 400);
+      const timer = setTimeout(() => dispatch({type:'BOUNCE_DOCK_ITEM',appId:''}),400);
       return () => clearTimeout(timer);
     }
   }, [dockItems, dispatch]);

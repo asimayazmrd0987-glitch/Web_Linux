@@ -77,7 +77,7 @@ function markdownToHtml(md: string): string {
   });
 
   // Tables
-  html = html.replace(/\|(.+)\|\n\|[:\|\s-]+\|\n((?:\|.+\|\n?)+)/g, (_, header, rows) => {
+  html = html.replace(/\|(.+)\|\n\|[:|\s-]+\|\n((?:\|.+\|\n?)+)/g, (_, header, rows) => {
     const headers = header.split('|').filter(Boolean).map((h: string) => `<th style="padding:8px 12px;background:var(--bg-titlebar);font-weight:600;font-size:13px;border:1px solid var(--border-default)">${h.trim()}</th>`).join('');
     const bodyRows = rows.trim().split('\n').map((row: string) => {
       const cells = row.split('|').filter(Boolean).map((c: string, i: number) =>

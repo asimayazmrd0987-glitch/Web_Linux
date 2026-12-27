@@ -1,3 +1,17 @@
+const checkCollision = (brd: (string | null)[][], shape: number[][], px: number, py: number): boolean => {
+    for (let r = 0; r < shape.length; r++) {
+      for (let c = 0; c < shape[r].length; c++) {
+        if (shape[r][c]) {
+          const nx = px + c;
+          const ny = py + r;
+          if (nx < 0 || nx >= COLS || ny >= ROWS) return true;
+          if (ny >= 0 && brd[ny][nx] !== null) return true;
+        }
+      }
+    }
+    return false;
+  };
+
 import { useState, useEffect, useCallback, useRef } from 'react';
 
 const COLS = 10;
@@ -123,19 +137,7 @@ export default function Tetris() {
     gameRef.current = 'playing';
   }, []);
 
-  const checkCollision = (brd: (string | null)[][], shape: number[][], px: number, py: number): boolean => {
-    for (let r = 0; r < shape.length; r++) {
-      for (let c = 0; c < shape[r].length; c++) {
-        if (shape[r][c]) {
-          const nx = px + c;
-          const ny = py + r;
-          if (nx < 0 || nx >= COLS || ny >= ROWS) return true;
-          if (ny >= 0 && brd[ny][nx] !== null) return true;
-        }
-      }
-    }
-    return false;
-  };
+
 
   const lockPiece = useCallback(() => {
     const p = pieceRef.current;
@@ -299,12 +301,12 @@ export default function Tetris() {
 
   // Ghost piece
   const getGhostY = useCallback(() => {
-    const p = pieceRef.current;
+    const p = currentPiece;
     if (!p) return 0;
     let gy = p.y;
-    while (!checkCollision(boardRef.current, p.shape, p.x, gy + 1)) gy++;
+    while (!checkCollision(board, p.shape, p.x, gy + 1)) gy++;
     return gy;
-  }, []);
+  }, [board,currentPiece]);
 
   const ghostY = currentPiece ? getGhostY() : 0;
 

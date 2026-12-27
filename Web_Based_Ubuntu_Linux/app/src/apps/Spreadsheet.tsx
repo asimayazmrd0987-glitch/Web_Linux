@@ -86,6 +86,28 @@ const Spreadsheet: React.FC = () => {
 
   // Formula evaluation
   const evaluateCell = useCallback((cellId: string, visited = new Set<string>()): string => {
+    const getRangeValues = (start: string, end: string, visited: Set<string>): string[] => {
+      const startCol = start.match(/[A-Z]+/)?.[0] || 'A';
+      const startRow = parseInt(start.match(/\d+/)?.[0] || '1');
+      const endCol = end.match(/[A-Z]+/)?.[0] || 'A';
+      const endRow = parseInt(end.match(/\d+/)?.[0] || '1');
+
+      const startColIdx = COLS.indexOf(startCol);
+      const endColIdx = COLS.indexOf(endCol);
+      const values: string[] = [];
+      if (startColIdx<0 || endColIdx<0 || startRow>ROWS || endRow>ROWS) return values;
+
+      for (let r = Math.min(startRow, endRow); r <= Math.max(startRow, endRow); r++) {
+        for (let c = Math.min(startColIdx, endColIdx); c <= Math.max(startColIdx, endColIdx); c++) {
+          const cellId = `${COLS[c]}${r}`;
+          const cell = sheet.cells[cellId];
+          if (cell) values.push(evaluateCell(cellId, new Set(visited)));
+        }
+      }
+      return values;
+    };
+
+
     if (visited.has(cellId)) return '#REF!';
     visited.add(cellId);
 
@@ -126,27 +148,6 @@ const Spreadsheet: React.FC = () => {
       return '#VALUE!';
     }
   }, [sheet]);
-
-  const getRangeValues = (start: string, end: string, visited: Set<string>): string[] => {
-    const startCol = start.match(/[A-Z]+/)?.[0] || 'A';
-    const startRow = parseInt(start.match(/\d+/)?.[0] || '1');
-    const endCol = end.match(/[A-Z]+/)?.[0] || 'A';
-    const endRow = parseInt(end.match(/\d+/)?.[0] || '1');
-
-    const startColIdx = COLS.indexOf(startCol);
-    const endColIdx = COLS.indexOf(endCol);
-    const values: string[] = [];
-    if (startColIdx<0 || endColIdx<0 || startRow>ROWS || endRow>ROWS) return values;
-
-    for (let r = Math.min(startRow, endRow); r <= Math.max(startRow, endRow); r++) {
-      for (let c = Math.min(startColIdx, endColIdx); c <= Math.max(startColIdx, endColIdx); c++) {
-        const cellId = `${COLS[c]}${r}`;
-        const cell = sheet.cells[cellId];
-        if (cell) values.push(evaluateCell(cellId, new Set(visited)));
-      }
-    }
-    return values;
-  };
 
   const getCellId = (col: string, row: number) => `${col}${row}`;
 

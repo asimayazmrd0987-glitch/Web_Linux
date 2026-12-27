@@ -222,7 +222,7 @@ export default function Chat() {
         setIsTyping(false);
       }, 2000 + Math.random() * 2000);
     }
-  }, [inputText, activeConvId, activeConv?.isBot, activeConvId]);
+  }, [inputText, activeConvId, activeConv]);
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }

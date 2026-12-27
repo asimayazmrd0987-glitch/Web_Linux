@@ -6,9 +6,9 @@ This preview builds on HyperLinux 2.0. Run it in a desktop browser. The separate
 
 Press **Ctrl+K**, type an app name and press Enter.
 
-- **Still Study** pauses selected launcher apps during a timed session, even if you close its window. Click the countdown to pause, extend or end it. The timer uses local browser storage. It covers app windows in this desktop, leaves background processes running and cannot control other tabs or the host OS.
+- **Still Study** pauses selected launcher apps during a timed session, even if you close its window. Click the countdown to pause, extend or end it. The timer uses local browser storage. You can opt into a local history of up to 50 session endings and clear it at any time. It covers app windows in this desktop, leaves background processes running and cannot control other tabs or the host OS.
 - **Desktop Modes** offers eight presets, Standard for resetting the mode, a panel palette and reduced motion. These adjust web preferences and shortcuts. Battery and Gaming do not change hardware performance. Privacy hides alerts and shortcuts without locking the desktop.
-- **Subora** offers local rules and links for common questions. It has no language model or cloud connection.
+- **Subora** offers local rules and links for common questions. It can also query an already installed browser model through the optional LanguageModel API. Open On-device AI and click Ask local model. No model download, shell access or cloud service is used.
 - **Hardware Center** runs read-only Linux guest commands and provides separate ThinkPad and SIM guidance. Search for WWAN, cellular or modem to open it.
 
 ## Linux lab
@@ -66,3 +66,9 @@ The UI test exercises both consoles, file editing, the first mission, workspaces
 ## VM maintenance
 
 The app includes ready-to-serve assets under public/vm. To change the guest startup, edit scripts/init. Extract the static x86 bin/busybox.static from the version in public/vm/SOURCES.txt and run `python3 scripts/rootfs.py /path/to/busybox.static` from the app directory. Use the listed Alpine kernel package's boot/vmlinuz-virt. The matching kernel config is in scripts/kernel.config. Copy libv86.js, v86.wasm and v86-fallback.wasm together from the pinned npm v86 build. Refresh checksums after changing assets and retest both shells and restore.
+
+## Desktop shortcuts
+
+With a window active on a wide screen, press **Ctrl + Alt + Left** or **Right** to tile it, **Ctrl + Alt + Up** to maximize and **Ctrl + Alt + Down** to return to its saved geometry. The browser or host desktop can reserve these shortcuts. Desktop Modes includes a short English and Urdu guide.
+
+Without an installed browser model, Subora continues to suggest actions through offline rules. Model output is displayed as plain text. Verify suggestions before acting. The local model has no access to guest files, messages, hardware or terminal execution.

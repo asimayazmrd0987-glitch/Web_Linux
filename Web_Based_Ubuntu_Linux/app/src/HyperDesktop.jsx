@@ -288,6 +288,39 @@ export default function App() {
   useEffect(() => {
     const launch = (e) => open(e.detail);
     function keys(e) {
+      if (
+        e.ctrlKey &&
+        e.altKey &&
+        top &&
+        !menu &&
+        W > 700 &&
+        H >= 520 &&
+        ["ArrowLeft", "ArrowRight", "ArrowDown", "ArrowUp"].includes(e.key)
+      ) {
+        e.preventDefault();
+        e.stopPropagation();
+        const win = wins.find((w) => w.id === top);
+        const restore = win.restore || {
+          x: win.x,
+          y: win.y,
+          width: win.width,
+          height: win.height,
+        };
+        const width = Math.floor((W - 18) / 2);
+        if (e.key === "ArrowDown")
+          patch(top, { ...restore, restore: null, max: false });
+        else if (e.key === "ArrowUp") patch(top, { restore, max: true });
+        else
+          patch(top, {
+            restore,
+            max: false,
+            width,
+            height: H - 136,
+            x: e.key === "ArrowLeft" ? 6 : W - width - 6,
+            y: 50,
+          });
+        return;
+      }
       if (e.key === "Escape") popup("");
       if (e.ctrlKey && e.altKey && e.code === "KeyT") {
         e.preventDefault();

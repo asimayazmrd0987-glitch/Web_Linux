@@ -9,4 +9,3 @@ export const OSProvider: React.FC<{ children: React.ReactNode }> = ({ children }
     </OSContext.Provider>
   );
 };
-

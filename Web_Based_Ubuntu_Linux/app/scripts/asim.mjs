@@ -37,6 +37,9 @@ try {
   assert.equal(await p.locator(".shortcuts").isVisible(), false);
   await click("Standard");
   await launch("Subora");
+  await p.keyboard.press("Control+Alt+ArrowLeft");
+  await p.waitForFunction(()=>document.querySelector(".app-subora").getBoundingClientRect().left===6);
+  await p.keyboard.press("Control+Alt+ArrowDown");
   await click("Where is my Ufone SIM?");
   await click("Hardware Center");
   await p.getByText("Mobile broadband · host only").waitFor();

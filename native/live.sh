@@ -14,6 +14,8 @@ done
   echo "Run only inside a dedicated disposable Debian build VM. See README."
   exit 1
 }
+profile=${ASIM_PROFILE:-live}
+[[ "$profile" == live || "$profile" == installer-vm ]] || exit 2
 root=$PWD
 mkdir -p out
 build=$(mktemp -d "$root/out/live.XXXXXXXX")
@@ -23,7 +25,9 @@ lb config --mode debian --distribution trixie --architectures amd64 \
   --binary-images iso-hybrid --bootloaders "syslinux grub-efi" \
   --debian-installer none --iso-application "Asim OS" --iso-volume ASIM_LIVE \
   --bootappend-live "boot=live components username=asim hostname=asim"
-cp "$root/packages.list" config/package-lists/asim.list.chroot
+bash "$root/tools/profile.sh" "$profile" > config/package-lists/asim.list.chroot
+install -Dm755 "$root/tools/hardware.py" config/includes.chroot/usr/local/bin/asim-hardware
+install -Dm644 "$root/tools/asim-hardware.desktop" config/includes.chroot/usr/share/applications/asim-hardware.desktop
 skel=config/includes.chroot/etc/skel
 mkdir -p "$skel/Desktop" "$skel/.config"
 cp "$root"/../Web_Based_Ubuntu_Linux/app/public/dusk.svg "$skel/Desktop/Asim.svg"
@@ -38,7 +42,8 @@ mkdir -p "$skel/.config/autostart"
 cp welcome.desktop "$skel/.config/autostart/"
 lb build
 name=asim-os-0.1.0-amd64.iso
+if [[ $profile == installer-vm ]]; then name=asim-os-installer-vm-amd64.iso; fi
 cp live-image-amd64.hybrid.iso "../$name"
-cp live-image-amd64.packages ../manifest.txt
+cp live-image-amd64.packages "../$name.packages"
 cd ..
-sha256sum "$name" manifest.txt > SHA256SUMS
+sha256sum "$name" "$name.packages" > "$name.sha256"

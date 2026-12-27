@@ -1,3 +1,4 @@
+import { LocalAssistant } from "./LocalAssistant";
 import { useEffect, useState } from "react";
 import { Timer, Sparkles, Cpu, SlidersHorizontal } from "lucide-react";
 import { read, write, run, useMachine } from "./machine";
@@ -34,6 +35,16 @@ const profiles = {
 };
 export function useStudy() {
   const [session, set] = useState(() => read("study", null));
+  const [history, showHistory] = useState(() => read("studyHistory", []));
+  const [record, enable] = useState(() => read("recordStudy", false));
+  function clearHistory() {
+    showHistory([]);
+    write("studyHistory", []);
+  }
+  function toggleHistory() {
+    enable(!record);
+    write("recordStudy", !record);
+  }
   const [plan, setPlan] = useState(() => read("studyPlan", null));
   const schedule = (next) => {
     setPlan(next);
@@ -69,6 +80,15 @@ export function useStudy() {
   }, [plan, session]);
   const [now, tick] = useState(Date.now);
   const update = (value) => {
+    if (value === null && session && record) {
+      const finished = !!session.end && session.end <= Date.now();
+      const rows = [
+        { at: finished ? session.end : Date.now(), finished },
+        ...history,
+      ].slice(0, 50);
+      showHistory(rows);
+      write("studyHistory", rows);
+    }
     set(value);
     write("study", value);
     tick(Date.now());
@@ -85,7 +105,7 @@ export function useStudy() {
       clearInterval(interval);
       document.removeEventListener("visibilitychange", refresh);
     };
-  }, [session]);
+  }, [session, record, history]);
   const left = session?.remaining || Math.max(0, (session?.end || 0) - now);
   const secs = Math.ceil(left / 1000);
   const clock =
@@ -95,7 +115,19 @@ export function useStudy() {
     !session.remaining &&
     Array.isArray(session.apps) &&
     session.apps.includes(id);
-  return { session, clock, left, blocks, update, plan, schedule };
+  return {
+    session,
+    clock,
+    left,
+    blocks,
+    update,
+    plan,
+    schedule,
+    record,
+    history,
+    clearHistory,
+    toggleHistory,
+  };
 }
 
 export function Asim({
@@ -284,6 +316,24 @@ export function Asim({
       )}
       {id === "study" && (
         <section>
+          <h3>Session history</h3>
+          <button aria-pressed={study.record} onClick={study.toggleHistory}>
+            {study.record ? "Stop recording" : "Keep last 50 sessions"}
+          </button>
+          {study.history.length > 0 && (
+            <>
+              <button onClick={study.clearHistory}>Clear history</button>
+              <details>
+                <summary>Recent sessions ({study.history.length})</summary>
+                {study.history.map((row, i) => (
+                  <div key={i}>
+                    {new Date(row.at).toLocaleString()} ·{" "}
+                    {row.finished ? "Finished" : "Ended early"}
+                  </div>
+                ))}
+              </details>
+            </>
+          )}
           <h3>Schedule</h3>
           {plan ? (
             <>
@@ -362,6 +412,19 @@ export function Asim({
             ["terminal", "texteditor", "jsonformatter", "regextester"].map(
               link,
             )}
+          <details>
+            <summary>Keyboard shortcuts · اردو</summary>
+            <p>
+              Ctrl + K opens search. Ctrl + Alt + T opens Terminal. On wide
+              screens use Ctrl + Alt + ← or → to tile the active window, ↑ to
+              maximize and ↓ to restore.
+            </p>
+            <p lang="ur" dir="rtl">
+              ایپس تلاش کرنے کے لیے <bdi>Ctrl + K</bdi> دبائیں۔ ٹرمینل کھولنے کے
+              لیے <bdi>Ctrl + Alt + T</bdi> دبائیں۔ مطالعے کے لیے اسٹل اسٹڈی میں
+              وقت مقرر کریں۔
+            </p>
+          </details>
           <h3>Appearance</h3>
           {["Dusk", "Day", "Contrast"].map((t) => (
             <button
@@ -384,8 +447,8 @@ export function Asim({
         <>
           <h2>Ask Subora</h2>
           <p>
-            Offline, rule-based help. No text leaves this app. No commands run
-            automatically.
+            Ask for offline shortcuts, or choose on-device AI below. No commands
+            run automatically.
           </p>
           <form
             onSubmit={(e) => {
@@ -394,6 +457,7 @@ export function Asim({
             }}
           >
             <input
+              maxLength={4000}
               aria-label="Ask Subora"
               placeholder="What do you need help with?"
               value={query}
@@ -411,6 +475,7 @@ export function Asim({
               {q}
             </button>
           ))}
+          <LocalAssistant query={query} />
           {answer && (
             <div role="status">
               <p>{answer[2]}</p>

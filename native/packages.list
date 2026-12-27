@@ -4,3 +4,6 @@ network-manager modemmanager bluez bluedevil pipewire-audio wireplumber
 firefox-esr konsole dolphin kate okular kcalc kde-spectacle
 orca fonts-noto-core fonts-noto-color-emoji
 apparmor polkit-kde-agent-1 power-profiles-daemon upower
+python3 kdialog plasma-discover plasma-discover-backend-flatpak plasma-discover-backend-fwupd
+fwupd xdg-desktop-portal-kde flatpak network-manager-openvpn plasma-systemmonitor
+btrfs-progs cryptsetup timeshift apparmor-utils ufw fonts-noto-extra
